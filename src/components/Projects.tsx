@@ -418,6 +418,9 @@ export const Projects: React.FC = () => {
             <p className="text-chocolate/75 text-sm sm:text-base font-light leading-relaxed">
               {t.sub}
             </p>
+            <p className="text-chocolate/55 text-xs sm:text-sm italic font-light">
+              {t.placeholderNote}
+            </p>
           </div>
         </div>
 
