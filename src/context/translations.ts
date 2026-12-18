@@ -58,6 +58,7 @@ export const translations = {
       p2: 'Với chúng tôi, làm nội thất không chỉ là một công việc. Đó là một nghề được truyền lại qua nhiều thế hệ từ đôi tay của những người thợ lành nghề đến từng sản phẩm được tạo nên ngày hôm nay.',
       p3: 'Qua nhiều năm, Hoàng Sơn kết hợp kỹ thuật mộc truyền thống với quy trình sản xuất hiện đại để tạo ra những sản phẩm nội thất tự nhiên, chỉn chu và bền đẹp. Dù là một sản phẩm được thiết kế riêng hay một dự án lớn, chúng tôi luôn chăm chút từng bước, từ việc lựa chọn chất liệu đến những chi tiết hoàn thiện cuối cùng. Chúng tôi tin rằng một món đồ nội thất tốt không chỉ đơn giản là lấp đầy một khoảng trống. Nó nên là thứ thật sự thuộc về không gian đó mang lại sự ấm áp, cá tính và một phần câu chuyện của những người đã tạo nên nó.',
       tagline: 'Craftsmanship. Quality. Partnership.',
+      placeholderNote: 'Hình ảnh và nội dung giới thiệu hiện chỉ mang tính minh họa, sẽ được cập nhật sau.',
       alt_craftsman: 'Nghệ nhân mộc Hoàng Sơn đang gia công chi tiết gỗ',
     },
     brandStory: {
@@ -564,6 +565,7 @@ export const translations = {
       p2: 'To us, furniture crafting is never merely a job. It is a heritage passed down through generations, from the skilled hands of seasoned artisans to every piece crafted today.',
       p3: 'Over the years, Hoang Son has blended traditional carpentry techniques with modern manufacturing processes to create natural, refined, and enduring furniture. Whether crafting bespoke designs or fulfilling large-scale projects, we meticulously oversee every step from raw timber selection to the finest finishing touches. We believe fine furniture should never just fill an empty space. It should truly belong there, bringing warmth, character, and a chapter of the artisans\' story.',
       tagline: 'Craftsmanship. Quality. Partnership.',
+      placeholderNote: 'Images and company description are placeholders for now and will be updated soon.',
       alt_craftsman: 'Hoang Son master craftsman working with wood',
     },
     brandStory: {

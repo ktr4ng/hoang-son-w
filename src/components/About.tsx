@@ -38,6 +38,10 @@ export const About: React.FC = () => {
               <p>{t.p2}</p>
               <p>{t.p3}</p>
             </div>
+
+            <p className="text-chocolate/55 text-xs sm:text-sm italic font-light">
+              {t.placeholderNote}
+            </p>
           </div>
         </div>
       </div>
