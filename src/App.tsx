@@ -9,7 +9,7 @@ import { ProductsPage } from './pages/ProductsPage';
 export const App: React.FC = () => {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
         <div className="min-h-screen bg-ivory text-chocolate-dark font-sans selection:bg-beige selection:text-chocolate-dark flex flex-col justify-between">
           <Header />
           <Routes>
