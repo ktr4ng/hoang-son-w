@@ -141,12 +141,12 @@ export const Header: React.FC = () => {
             aria-label="HOÀNG SƠN Furniture"
           >
             <img
-              src="/assets/logo.png"
+              src="/assets/logo-hs.png"
               alt="Hoàng Sơn Logo"
-              className="h-10 lg:h-11 xl:h-12 w-auto object-contain transition-all duration-300"
-              style={{
-                filter: !isLightHeader ? 'brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,0.3))' : undefined,
-              }}
+              className={`h-10 lg:h-11 xl:h-12 w-auto object-contain transition-all duration-300 ${
+                !isLightHeader ? 'bg-ivory/95 rounded-md p-1 shadow-sm' : ''
+              }`}
+
             />
             <div className="flex flex-col text-left">
               <span className="font-serif text-lg lg:text-xl xl:text-2xl font-medium tracking-[0.1em] uppercase leading-none">
@@ -159,7 +159,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Navigation Menu (Natural Proportional Gap from Brand) */}
-          <nav className="flex items-center space-x-3.5 xl:space-x-6 ml-5 xl:ml-8">
+          <nav className="flex items-center space-x-3 xl:space-x-6 ml-4 xl:ml-8">
             {navLinks.map((link) => {
               const isActive = link.isRoute
                 ? location.pathname === link.path
@@ -170,7 +170,7 @@ export const Header: React.FC = () => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link)}
-                  className={`py-1 text-[11px] xl:text-xs uppercase tracking-[0.12em] xl:tracking-[0.16em] font-medium transition-colors duration-200 relative cursor-pointer whitespace-nowrap ${
+                  className={`py-1 text-[11px] xl:text-xs uppercase tracking-[0.08em] xl:tracking-[0.16em] font-medium transition-colors duration-200 relative cursor-pointer whitespace-nowrap ${
                     isActive
                       ? isLightHeader
                         ? 'text-chocolate font-semibold border-b-2 border-chocolate'
@@ -255,19 +255,19 @@ export const Header: React.FC = () => {
             aria-label="HOÀNG SƠN Furniture"
           >
             <img
-              src="/assets/logo.png"
+              src="/assets/logo-hs.png"
               alt="Hoàng Sơn Furniture"
               className={`${
                 isLightHeader ? 'h-8 min-[360px]:h-10' : 'h-9 min-[360px]:h-11'
               } w-auto shrink-0 object-contain transition-all duration-300 ${
-                !isLightHeader ? 'brightness-0 invert drop-shadow-sm' : ''
+                !isLightHeader ? 'bg-ivory/95 rounded-md p-1 shadow-sm' : ''
               }`}
             />
             <div className="flex flex-col text-left min-w-0">
               <span className="font-serif text-base min-[360px]:text-lg font-medium tracking-wide min-[360px]:tracking-wider uppercase leading-none whitespace-nowrap">
                 HOÀNG SƠN
               </span>
-              <span className="hidden min-[360px]:block text-[8.5px] tracking-widest uppercase opacity-75 font-normal mt-0.5 leading-none">
+              <span className="hidden min-[360px]:block text-[8.5px] tracking-wider whitespace-nowrap uppercase opacity-75 font-normal mt-0.5 leading-none">
                 {t.sublogo}
               </span>
             </div>

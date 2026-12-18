@@ -32,9 +32,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Sarabun"', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Prompt"', 'system-ui', 'sans-serif'],
-        serif: ['"Prompt"', 'system-ui', 'sans-serif'],
+        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+        serif: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
         mono: ['"Space Grotesk"', 'monospace'],
       },
     },

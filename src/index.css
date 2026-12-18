@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     font-weight: 300;
     color: #351F14;
     background-color: #F8F5EF;
@@ -12,9 +12,8 @@
   }
 
   h1, h2, h3, h4, .font-serif, .font-display {
-    font-family: 'Prompt', system-ui, sans-serif !important;
-    letter-spacing: 0;
-    word-spacing: -0.14em; /* Prompt có khoảng trắng giữa các từ rất rộng */
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif !important;
+    letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4 {
@@ -22,9 +21,9 @@
   }
 }
 
-/* Font chữ thường: Sarabun (cặp số 22) */
+/* Font chữ: Be Vietnam Pro (thiết kế riêng cho tiếng Việt) */
 .font-sans {
-  font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 /* Thanh cuộn tự nhiên, tinh tế */

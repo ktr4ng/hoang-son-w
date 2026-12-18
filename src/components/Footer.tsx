@@ -53,9 +53,9 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             <Link to="/" onClick={scrollToTop} className="flex items-center gap-3.5 group focus:outline-none">
               <img loading="lazy"
-                src="/assets/logo.png"
+                src="/assets/logo-hs.png"
                 alt="Hoàng Sơn Logo"
-                className="h-12 sm:h-14 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
+                className="h-12 sm:h-14 w-auto object-contain bg-ivory rounded-md p-1.5"
               />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-semibold tracking-wider uppercase text-ivory">
