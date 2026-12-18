@@ -13,7 +13,7 @@ export interface ServiceItemData {
 
 export interface ProductItemData {
   id: string;
-  type: 'indoor' | 'outdoor' | string;
+  type: 'indoor' | string;
   category: string;
   title: string;
   badge: string;
@@ -69,11 +69,9 @@ export const translations = {
     },
     products: {
       heading: 'Bộ sưu tập sản phẩm',
-      sub: 'Chuyên gia công OEM các dòng sản phẩm gỗ tự nhiên cho cả không gian trong nhà và ngoài trời.',
+      sub: 'Chuyên gia công OEM các dòng sản phẩm gỗ tự nhiên cho không gian nội thất trong nhà.',
       mode_indoor: 'Nội thất trong nhà',
-      mode_outdoor: 'Ngoại thất ngoài trời',
       indoor_tagline: 'Vân gỗ Sồi & Óc Chó tự nhiên • Mộng mộc chuẩn xác • Bề mặt mịn màng êm mắt',
-      outdoor_tagline: 'Gỗ Teak & Tràm biến tính • Chống thấm, kháng tia UV • Phụ kiện Inox 304 không rỉ',
       filter_all: 'Tất cả',
       view_details: 'Xem chi tiết',
       quick_inquire: 'Yêu cầu báo giá mẫu này',
@@ -86,7 +84,6 @@ export const translations = {
       spec_durability: 'Độ bền & Chịu lực:',
       close: 'Đóng',
       categories_indoor: ['Tất cả', 'Bàn ăn', 'Ghế ăn & Thư giãn', 'Tủ & Credenza', 'Bàn trà & Kệ'],
-      categories_outdoor: ['Tất cả', 'Bàn ghế sân vườn', 'Ghế tắm nắng hồ bơi', 'Sofa ngoài trời', 'Bàn bar & Ghế đôn'],
       items: [
         {
           id: 'ind-1',
@@ -190,108 +187,6 @@ export const translations = {
             durability: 'Ray trượt ẩn giảm chấn tải nặng'
           }
         },
-        {
-          id: 'out-1',
-          type: 'outdoor',
-          category: 'Bàn ghế sân vườn',
-          title: 'Bộ bàn ghế sân vườn Teak chống thời tiết',
-          badge: 'NGOẠI THẤT • BỘ BÀN GHẾ GỖ TEAK',
-          material: 'Gỗ Teak (Giá Tỵ) tuyển chọn nhóm 1',
-          finish: 'Phủ dầu Teak Oil chống nước & tia UV',
-          image: '/assets/services/service-01.jpg',
-          description: 'Dòng sản phẩm chuyên dụng cho sân vườn ngoài trời, chịu mưa nắng khắc nghiệt nhờ hàm lượng tinh dầu tự nhiên chống mục nát.',
-          specs: {
-            woodType: 'Gỗ Teak già tuổi tự nhiên',
-            jointType: 'Mộng mộc ngoài trời chốt chêm gỗ',
-            moisture: 'Độ ẩm sấy cân bằng ngoài trời 12% - 14%',
-            durability: 'Phụ kiện bu lông ốc vít Inox 304 không rỉ'
-          }
-        },
-        {
-          id: 'out-2',
-          type: 'outdoor',
-          category: 'Ghế tắm nắng hồ bơi',
-          title: 'Ghế tắm nắng hồ bơi Lounger nan thoáng',
-          badge: 'NGOẠI THẤT • GIƯỜNG TẮM NẮNG',
-          material: 'Gỗ Teak tự nhiên & Khung tràm biến tính',
-          finish: 'Dầu bảo dưỡng ngoài trời 2 lớp',
-          image: '/assets/services/service-02.jpg',
-          description: 'Lưng tựa chỉnh 4 cấp độ ngả lưng thoải mái, nan gỗ cách rãnh thoát nước mưa nhanh chóng, kèm bánh xe gỗ di chuyển nhẹ nhàng.',
-          specs: {
-            woodType: 'Gỗ Teak chịu nước 100%',
-            jointType: 'Khung mộng chịu lực va đập cao',
-            moisture: 'Cân bằng ẩm thích ứng nhiệt đới',
-            durability: 'Chống tia cực tím, kháng clo hồ bơi'
-          }
-        },
-        {
-          id: 'out-3',
-          type: 'outdoor',
-          category: 'Sofa ngoài trời',
-          title: 'Sofa góc sân vườn nệm chống thấm QuickDry',
-          badge: 'NGOẠI THẤT • GHẾ THƯ GIÃN RESORT',
-          material: 'Khung gỗ Teak & Vải Olefin ngoài trời',
-          finish: 'Sơn phủ bảo vệ kháng nấm mốc chuyên sâu',
-          image: '/assets/services/service-03.jpg',
-          description: 'Khung gỗ Teak bề thế kết hợp nệm mút thoát nước nhanh QuickDry Foam, phù hợp cho resort biển và biệt thự sân vườn cao cấp.',
-          specs: {
-            woodType: 'Gỗ Teak tự nhiên kháng muối biển',
-            jointType: 'Mộng chốt inox gia cường ẩn',
-            moisture: 'Ổn định kích thước không cong vẹo',
-            durability: 'Vải bọc chống thấm nước, bền màu nắng'
-          }
-        },
-        {
-          id: 'out-4',
-          type: 'outdoor',
-          category: 'Bàn ghế sân vườn',
-          title: 'Ghế bành thư giãn hiên nhà nan chéo',
-          badge: 'NGOẠI THẤT • GHẾ BÀNH SÂN VƯỜN',
-          material: 'Gỗ Tràm (Acacia) xuất khẩu loại 1',
-          finish: 'Lau dầu màu Teak tự nhiên 2 mặt',
-          image: '/assets/projects/project-04.jpg',
-          description: 'Gia công theo tiêu chuẩn xuất khẩu sang thị trường Mỹ, đường nan lưng chéo thông thoáng, tay vịn bo tròn êm ái.',
-          specs: {
-            woodType: 'Gỗ Tràm FSC chứng chỉ bền vững',
-            jointType: 'Mộng âm dương gia cố keo chịu nước D4',
-            moisture: 'Độ ẩm 12%',
-            durability: 'Chịu tải trọng thử nghiệm > 160kg'
-          }
-        },
-        {
-          id: 'out-5',
-          type: 'outdoor',
-          category: 'Bàn bar & Ghế đôn',
-          title: 'Bàn bar ngoài trời & Bộ 4 ghế đôn cao',
-          badge: 'NGOẠI THẤT • BÀN GHẾ BAR & BISTRO',
-          material: 'Gỗ Teak nguyên khối & Khung Inox 304',
-          finish: 'Hoàn thiện mộc mạ dầu bảo vệ UV',
-          image: '/assets/hero-factory-kitchen-backup.webp',
-          description: 'Thiết kế cao ráo cho khu vực BBQ ngoài trời, quầy bar hồ bơi hoặc rooftop resort, phong cách khỏe khoắn và phóng khoáng.',
-          specs: {
-            woodType: 'Gỗ Teak chọn lọc không mắt chết',
-            jointType: 'Mặt nan hở 5mm thoát nước bề mặt',
-            moisture: 'Chống nứt nẻ dưới ánh nắng trực tiếp',
-            durability: 'Chân bọc nút cao su chống trượt'
-          }
-        },
-        {
-          id: 'out-6',
-          type: 'outdoor',
-          category: 'Bàn ghế sân vườn',
-          title: 'Ghế băng dài ban công mộng gỗ Teak',
-          badge: 'NGOẠI THẤT • GHẾ BĂNG SÂN VƯỜN',
-          material: 'Gỗ Teak tự nhiên nguyên tấm',
-          finish: 'Dầu bảo vệ thớ gỗ ngoài trời chuyên dụng',
-          image: '/assets/projects/project-01.jpg',
-          description: 'Băng ghế dài 1m6 sức chứa 3-4 người ngồi, liên kết mộng mộc truyền thống vững chắc, tạo điểm nhấn thư thái giữa thiên nhiên.',
-          specs: {
-            woodType: 'Gỗ Teak tự nhiên tuổi thọ 25+ năm',
-            jointType: 'Mộng mộc ghép kín không lộ ốc',
-            moisture: 'Chuẩn sấy ngoài trời 12% - 14%',
-            durability: 'Chịu tải trọng tĩnh > 350kg'
-          }
-        }
       ]
     },
     projects: {
@@ -354,11 +249,11 @@ export const translations = {
         {
           id: 'drawer-5',
           drawerNumber: '06',
-          title: 'Ghế băng sân vườn vòm cung Gothic',
-          category: 'Nội thất sân vườn & Hiên nhà',
-          material: 'Gỗ tự nhiên phủ sơn ngoại thất trắng tinh khôi chống thời tiết',
+          title: 'Ghế băng tựa vòm cung Gothic',
+          category: 'Nội thất phòng khách & Sảnh',
+          material: 'Gỗ tự nhiên sơn trắng hoàn thiện mịn',
           image: '/assets/projects/white-terrace-bench.webp',
-          description: 'Tựa lưng đục họa tiết vòm cung Gothic thanh thoát, kết cấu mộng ngậm mộc chắc chắn dành cho không gian hiên nhà và sân vườn.',
+          description: 'Tựa lưng đục họa tiết vòm cung Gothic thanh thoát, kết cấu mộng ngậm mộc chắc chắn dành cho phòng khách, sảnh và lối vào.',
         },
         {
           id: 'drawer-6',
@@ -577,11 +472,9 @@ export const translations = {
     },
     products: {
       heading: 'Furniture Collections',
-      sub: 'Export-grade OEM wooden furniture collections engineered for both Indoor and Outdoor living.',
+      sub: 'Export-grade OEM wooden furniture collections engineered for indoor living spaces.',
       mode_indoor: 'Indoor Living',
-      mode_outdoor: 'Outdoor Living',
       indoor_tagline: 'Selected White Oak & Walnut • Precision Mortise & Tenon • Silky Smooth Touch',
-      outdoor_tagline: 'Grade-A Teak & Treated Acacia • Waterproof & UV Shield • Stainless Steel 304 Hardware',
       filter_all: 'All',
       view_details: 'View Details',
       quick_inquire: 'Inquire About This Model',
@@ -594,7 +487,6 @@ export const translations = {
       spec_durability: 'Load & Durability:',
       close: 'Close',
       categories_indoor: ['All', 'Dining Tables', 'Chairs & Loungers', 'Cabinets & Credenzas', 'Coffee Tables & Shelves'],
-      categories_outdoor: ['All', 'Patio Dining Sets', 'Poolside Loungers', 'Outdoor Sofas', 'Bar Sets & Benches'],
       items: [
         {
           id: 'ind-1',
@@ -698,108 +590,6 @@ export const translations = {
             durability: 'Heavy-duty soft-close hinges'
           }
         },
-        {
-          id: 'out-1',
-          type: 'outdoor',
-          category: 'Patio Dining Sets',
-          title: 'All-Weather Solid Teak Patio Dining Set',
-          badge: 'OUTDOOR • TEAK PATIO SET',
-          material: 'Selected Grade-A Plantation Teak',
-          finish: 'Penetrating Outdoor Teak Oil with UV inhibitors',
-          image: '/assets/services/service-01.jpg',
-          description: 'Engineered specifically for exterior environments, naturally repelling water, rot, and insects through dense natural oils.',
-          specs: {
-            woodType: 'Mature heartwood Teak',
-            jointType: 'Exterior mortise & tenon with teak pegging',
-            moisture: 'Outdoor equilibrium moisture 12% - 14%',
-            durability: 'Marine-grade 304 stainless steel hardware'
-          }
-        },
-        {
-          id: 'out-2',
-          type: 'outdoor',
-          category: 'Poolside Loungers',
-          title: 'Slatted Teak Poolside Sun Lounger',
-          badge: 'OUTDOOR • POOL SUNBED',
-          material: 'Natural Solid Teak & Treated Acacia Support',
-          finish: 'Dual-coat exterior weather-defense oil',
-          image: '/assets/services/service-02.jpg',
-          description: '4-position adjustable reclining backrest with self-draining slatted surface and smooth-rolling teak wheels for easy placement.',
-          specs: {
-            woodType: 'Water-impervious solid teak',
-            jointType: 'Heavy-duty impact-absorbing joints',
-            moisture: 'Tropical humidity balanced',
-            durability: 'UV-shielded, chlorine and salt-resistant'
-          }
-        },
-        {
-          id: 'out-3',
-          type: 'outdoor',
-          category: 'Outdoor Sofas',
-          title: 'Deep Seating Garden Sectional with QuickDry Foam',
-          badge: 'OUTDOOR • RESORT LOUNGE',
-          material: 'Solid Teak Frame & Solution-Dyed Olefin Fabric',
-          finish: 'Anti-fungal deep penetrating seal',
-          image: '/assets/services/service-03.jpg',
-          description: 'Substantial teak timber frames paired with fast-draining QuickDry foam cushions, perfect for oceanfront villas and luxury retreats.',
-          specs: {
-            woodType: 'Marine climate resistant Teak',
-            jointType: 'Concealed stainless steel tie-rod joints',
-            moisture: 'Dimensional stability against swelling',
-            durability: 'Sun-fast, water-repellent performance fabric'
-          }
-        },
-        {
-          id: 'out-4',
-          type: 'outdoor',
-          category: 'Patio Dining Sets',
-          title: 'Cross-Slat Outdoor Armchair',
-          badge: 'OUTDOOR • PATIO ARMCHAIR',
-          material: 'First-grade Kiln-Dried Acacia',
-          finish: 'Two-sided exterior teak-tinted protective oil',
-          image: '/assets/projects/project-04.jpg',
-          description: 'Produced to rigorous North American export standards, featuring breathable cross-slats and smoothly rounded armrests.',
-          specs: {
-            woodType: 'FSC-certified sustainable Acacia',
-            jointType: 'Tenon joinery bonded with D4 waterproof glue',
-            moisture: '12% outdoor grade',
-            durability: 'Tested for static loads exceeding 160kg'
-          }
-        },
-        {
-          id: 'out-5',
-          type: 'outdoor',
-          category: 'Bar Sets & Benches',
-          title: 'Exterior Bar Counter & 4 High Stools',
-          badge: 'OUTDOOR • BAR & BISTRO',
-          material: 'Solid Teak Slats & Stainless Steel 304 Subframe',
-          finish: 'UV-resistant outdoor matte oil coat',
-          image: '/assets/hero-factory-kitchen-backup.webp',
-          description: 'Elevated bar dining set designed for alfresco BBQ areas, poolside hospitality bars, or rooftop terrace dining.',
-          specs: {
-            woodType: 'Selected defect-free Teak',
-            jointType: '5mm drainage expansion gaps between slats',
-            moisture: 'Checked against direct sunlight cracking',
-            durability: 'Heavy-duty non-marking rubber levelers'
-          }
-        },
-        {
-          id: 'out-6',
-          type: 'outdoor',
-          category: 'Bar Sets & Benches',
-          title: 'Traditional Pegged Teak Garden Bench',
-          badge: 'OUTDOOR • GARDEN BENCH',
-          material: 'Solid Natural Teak Planks',
-          finish: 'Specialized exterior timber protective oil',
-          image: '/assets/projects/project-01.jpg',
-          description: '1.6m wide garden bench comfortably seating 3-4 guests, crafted with authentic joinery that patinas gracefully with age.',
-          specs: {
-            woodType: 'Naturally aged Teak (25+ year lifespan)',
-            jointType: 'Concealed joinery with zero visible screws',
-            moisture: '12% - 14% exterior seasoning',
-            durability: 'Static load capacity > 350kg'
-          }
-        }
       ]
     },
     projects: {
@@ -862,11 +652,11 @@ export const translations = {
         {
           id: 'drawer-5',
           drawerNumber: '06',
-          title: 'Gothic Arched Architectural Garden Bench',
-          category: 'Outdoor & Patio Collections',
-          material: 'Weather-Resistant Hardwood with Multi-Coat Exterior White Enamel',
+          title: 'Gothic Arched Accent Bench',
+          category: 'Living Room & Entryway',
+          material: 'Solid Hardwood with Smooth White Painted Finish',
           image: '/assets/projects/white-terrace-bench.webp',
-          description: 'Airy pointed-arch backrest design crafted with traditional exterior mortise joinery for sunlit terraces and landscaped courtyards.',
+          description: 'Airy pointed-arch backrest design crafted with traditional mortise joinery for living rooms, lobbies and entryways.',
         },
         {
           id: 'drawer-6',
