@@ -159,7 +159,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Navigation Menu (Natural Proportional Gap from Brand) */}
-          <nav className="flex items-center space-x-3 xl:space-x-6 ml-4 xl:ml-8">
+          <nav className="flex items-center space-x-3 xl:space-x-4 2xl:space-x-6 ml-4 xl:ml-6 2xl:ml-8">
             {navLinks.map((link) => {
               const isActive = link.isRoute
                 ? location.pathname === link.path
@@ -170,7 +170,7 @@ export const Header: React.FC = () => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link)}
-                  className={`py-1 text-[11px] xl:text-xs uppercase tracking-[0.08em] xl:tracking-[0.16em] font-medium transition-colors duration-200 relative cursor-pointer whitespace-nowrap ${
+                  className={`py-1 text-[11px] xl:text-xs uppercase tracking-[0.08em] xl:tracking-[0.1em] 2xl:tracking-[0.16em] font-medium transition-colors duration-200 relative cursor-pointer whitespace-nowrap ${
                     isActive
                       ? isLightHeader
                         ? 'text-chocolate font-semibold border-b-2 border-chocolate'
@@ -229,7 +229,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={handleCtaClick}
-              className={`inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-1.5 xl:py-2 text-[11px] xl:text-xs font-medium tracking-wide uppercase transition-all duration-200 rounded-sm border cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`hidden xl:inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-1.5 xl:py-2 text-[11px] xl:text-xs font-medium tracking-wide uppercase transition-all duration-200 rounded-sm border cursor-pointer whitespace-nowrap shrink-0 ${
                 isLightHeader
                   ? 'border-chocolate text-chocolate hover:bg-chocolate hover:text-ivory'
                   : 'border-ivory/80 text-ivory hover:bg-ivory hover:text-chocolate'

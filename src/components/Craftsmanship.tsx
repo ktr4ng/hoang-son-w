@@ -14,9 +14,11 @@ export const Craftsmanship: React.FC = () => {
           {/* Text Content */}
           <div className="lg:col-span-6 space-y-6">
             {/* Heading */}
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.15] text-ivory">
-              We care <br />
-              <span className="italic font-normal text-beige">with our golden hands</span>
+            <h2 className="font-serif text-[1.9rem] min-[400px]:text-4xl sm:text-5xl lg:text-[2.5rem] xl:text-5xl font-normal leading-[1.15] text-ivory">
+              {lang === 'vi' ? 'Tận tâm' : 'We care'} <br />
+              <span className="italic font-normal text-beige min-[390px]:whitespace-nowrap">
+                {lang === 'vi' ? 'từ đôi bàn tay vàng' : 'with our golden hands'}
+              </span>
             </h2>
 
             {/* Content */}
