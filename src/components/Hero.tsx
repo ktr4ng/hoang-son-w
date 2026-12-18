@@ -30,7 +30,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Supporting text - Wide bar right under title matching user's description box */}
-          <p className="text-xs sm:text-sm md:text-base lg:text-[17px] text-ivory/95 font-light leading-relaxed drop-shadow-sm">
+          <p className="text-sm md:text-base lg:text-[17px] text-ivory/95 font-light leading-relaxed drop-shadow-sm">
             {t.sub}
           </p>
 

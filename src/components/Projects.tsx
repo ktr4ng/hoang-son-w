@@ -23,6 +23,10 @@ export const Projects: React.FC = () => {
   const { lang } = useLanguage();
   const t = translations[lang].projects;
   const products: DrawerProduct[] = t.items;
+  // Điện thoại / máy tính bảng không có chuột: dùng chạm thay cho hover
+  const [isTouch] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches
+  );
 
   const playPopSound = () => {
     try {
@@ -64,6 +68,8 @@ export const Projects: React.FC = () => {
 
     // 2. OrbitControls (Xoay 360 độ tự do mượt mà)
     const controls = new OrbitControls(camera, renderer.domElement);
+    // Trên điện thoại: vuốt dọc vẫn cuộn trang, vuốt ngang mới xoay tủ
+    renderer.domElement.style.touchAction = 'pan-y';
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
@@ -312,10 +318,11 @@ export const Projects: React.FC = () => {
     let currentHoverId: string | null = null;
     const tempVec = new THREE.Vector3();
 
-    const handlePointerMove = (event: MouseEvent) => {
+    // Tìm ngăn tủ dưới con trỏ / ngón tay, cập nhật ngăn đang mở và thẻ thông tin
+    const pickDrawer = (clientX: number, clientY: number): string | null => {
       const rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
       raycaster.setFromCamera(mouse, camera);
       const intersects = raycaster.intersectObjects(interactiveMeshes);
@@ -337,26 +344,56 @@ export const Projects: React.FC = () => {
             const screenY = ((-tempVec.y + 1) * rect.height) / 2;
             setTooltipPos({ x: screenX, y: screenY });
           }
+          return hitId;
         }
-      } else {
-        currentHoverId = null;
-        setHoveredProduct(null);
-        setTooltipPos(null);
-        renderer.domElement.style.cursor = 'grab';
       }
+      currentHoverId = null;
+      setHoveredProduct(null);
+      setTooltipPos(null);
+      renderer.domElement.style.cursor = 'grab';
+      return null;
     };
 
-    const handlePointerDown = () => {
-      if (currentHoverId) {
+    // Chuột: rê vào ngăn là ngăn trượt ra
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      pickDrawer(event.clientX, event.clientY);
+    };
+
+    // Phân biệt "nhấp/chạm" với "kéo để xoay"
+    let downX = 0;
+    let downY = 0;
+    let downType = 'mouse';
+    const handlePointerDown = (event: PointerEvent) => {
+      downX = event.clientX;
+      downY = event.clientY;
+      downType = event.pointerType;
+    };
+
+    const handlePointerUp = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 8) return;
+      if (downType === 'mouse') {
+        if (currentHoverId) {
+          playPopSound();
+          const found = products.find((p) => p.id === currentHoverId);
+          if (found) setSelectedProduct(found);
+        }
+        return;
+      }
+      // Chạm lần 1: mở ngăn và hiện thẻ. Chạm lại đúng ngăn đó: xem ảnh lớn.
+      const previous = currentHoverId;
+      const hitId = pickDrawer(event.clientX, event.clientY);
+      if (hitId && hitId === previous) {
         playPopSound();
-        const found = products.find((p) => p.id === currentHoverId);
+        const found = products.find((p) => p.id === hitId);
         if (found) setSelectedProduct(found);
       }
     };
 
     const domElement = renderer.domElement;
-    domElement.addEventListener('mousemove', handlePointerMove);
-    domElement.addEventListener('click', handlePointerDown);
+    domElement.addEventListener('pointermove', handlePointerMove);
+    domElement.addEventListener('pointerdown', handlePointerDown);
+    domElement.addEventListener('pointerup', handlePointerUp);
 
     const handleResize = () => {
       if (!container) return;
@@ -391,8 +428,9 @@ export const Projects: React.FC = () => {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', handleResize);
-      domElement.removeEventListener('mousemove', handlePointerMove);
-      domElement.removeEventListener('click', handlePointerDown);
+      domElement.removeEventListener('pointermove', handlePointerMove);
+      domElement.removeEventListener('pointerdown', handlePointerDown);
+      domElement.removeEventListener('pointerup', handlePointerUp);
       controls.dispose();
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) object.geometry.dispose();
@@ -450,16 +488,16 @@ export const Projects: React.FC = () => {
           */}
           <div
             ref={mountRef}
-            className="w-full h-[520px] sm:h-[600px] md:h-[660px] relative z-10 touch-none cursor-grab active:cursor-grabbing"
+            className="w-full h-[440px] sm:h-[600px] md:h-[660px] relative z-10 cursor-grab active:cursor-grabbing"
           />
 
           {/* 
             HƯỚNG DẪN TƯƠNG TÁC THÂN THIỆN Ở GÓC DƯỚI (CHỈ CHỮ, KHÔNG EMOJI / ICON)
           */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-            <div className="bg-white/95 backdrop-blur-md px-5 py-2 rounded-full border border-[#E0D5C3] shadow-lg text-xs text-chocolate/85 tracking-wide text-center font-medium">
+          <div className={`absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-max max-w-[calc(100%-2rem)] transition-opacity duration-200 ${isTouch && hoveredProduct ? 'opacity-0' : 'opacity-100'}`}>
+            <div className="bg-white/95 backdrop-blur-md px-4 sm:px-5 py-2 rounded-full border border-[#E0D5C3] shadow-lg text-[11px] sm:text-xs text-chocolate/85 tracking-wide text-center font-medium">
               <span>
-                {t.hint}
+                {isTouch ? t.hint_touch : t.hint}
               </span>
             </div>
           </div>
@@ -469,8 +507,10 @@ export const Projects: React.FC = () => {
           */}
           {hoveredProduct && tooltipPos && (
             <div
-              className="absolute pointer-events-auto z-30 transition-all duration-200 animate-fade-in"
-              style={{
+              className={`absolute pointer-events-auto z-30 transition-all duration-200 animate-fade-in ${
+                isTouch ? 'left-3 right-3 bottom-3' : ''
+              }`}
+              style={isTouch ? undefined : {
                 left: `${Math.min(Math.max(tooltipPos.x, 160), mountRef.current ? mountRef.current.clientWidth - 160 : 300)}px`,
                 top: `${Math.max(tooltipPos.y - 150, 24)}px`,
                 transform: 'translateX(-50%)',
@@ -481,7 +521,7 @@ export const Projects: React.FC = () => {
                   playPopSound();
                   setSelectedProduct(hoveredProduct);
                 }}
-                className="bg-white/98 backdrop-blur-md p-3.5 rounded-xl shadow-2xl border border-[#E0D5C3] hover:border-[#B88746] flex items-center gap-3.5 w-80 text-chocolate cursor-pointer transition-all hover:scale-[1.02]"
+                className="bg-white/98 backdrop-blur-md p-3.5 rounded-xl shadow-2xl border border-[#E0D5C3] hover:border-[#B88746] flex items-center gap-3.5 w-full sm:w-80 text-chocolate cursor-pointer transition-all hover:scale-[1.02]"
               >
                 <div className="w-20 h-20 rounded-lg overflow-hidden bg-stone-100 shrink-0 shadow-sm border border-[#EAE2D5]">
                   <img loading="lazy"
