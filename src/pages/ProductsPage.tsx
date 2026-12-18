@@ -46,19 +46,19 @@ export const ProductsPage: React.FC = () => {
         {/* Breadcrumb / count row */}
         <div className="max-w-screen-xl mx-auto px-6 sm:px-10 lg:px-16 h-12 flex items-center justify-between gap-4">
           {/* Left: product count */}
-          <div className="text-xs text-chocolate/60 font-light tracking-wide whitespace-nowrap">
-            <span className="font-medium text-chocolate">
+          <div className="min-w-0 text-xs text-chocolate/60 font-light tracking-wide whitespace-nowrap truncate">
+            <span className="hidden sm:inline font-medium text-chocolate">
               {activeMode === 'indoor' ? t.mode_indoor : t.mode_outdoor}
             </span>
-            <span className="ml-2 text-chocolate/40">({filteredItems.length})</span>
+            <span className="sm:ml-2 text-chocolate/40">{filteredItems.length} {lang === 'vi' ? 'sản phẩm' : 'pieces'}</span>
           </div>
 
           {/* Center: Indoor / Outdoor toggle */}
-          <div className="flex items-center gap-6 text-xs font-normal">
+          <div className="flex items-center gap-4 sm:gap-6 text-xs font-normal shrink-0">
             <button
               type="button"
               onClick={() => handleModeSwitch('indoor')}
-              className={`relative py-1.5 tracking-wide transition-colors duration-200 cursor-pointer ${
+              className={`relative py-1.5 tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                 activeMode === 'indoor'
                   ? 'text-chocolate font-medium'
                   : 'text-chocolate/45 hover:text-chocolate/70'
@@ -75,7 +75,7 @@ export const ProductsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleModeSwitch('outdoor')}
-              className={`relative py-1.5 tracking-wide transition-colors duration-200 cursor-pointer ${
+              className={`relative py-1.5 tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                 activeMode === 'outdoor'
                   ? 'text-chocolate font-medium'
                   : 'text-chocolate/45 hover:text-chocolate/70'
@@ -201,7 +201,7 @@ export const ProductsPage: React.FC = () => {
             </div>
 
             {/* Info */}
-            <div className="md:w-1/2 p-7 sm:p-10 overflow-y-auto flex flex-col gap-6">
+            <div className="md:w-1/2 p-6 sm:p-10 overflow-y-auto min-h-0 flex flex-col gap-6">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.18em] text-chocolate/50 font-medium">
                   {activeModalProduct.badge}

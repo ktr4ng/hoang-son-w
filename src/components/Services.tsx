@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations, ServiceItemData } from '../context/translations';
 
@@ -37,11 +37,28 @@ const STRIP_THEMES = [
 ];
 
 const STRIP_HEADER_HEIGHT = 72; // px - Chiều cao dải header lộ ra chuẩn khi xếp tầng
+const STRIP_HEADER_HEIGHT_MOBILE = 56; // px - Dải thấp hơn trên điện thoại để thẻ cuối vẫn vừa màn hình
+
+const useIsMobile = () => {
+  const query = '(max-width: 639px)';
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = () => setIsMobile(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+  return isMobile;
+};
 
 export const Services: React.FC = () => {
   const { lang } = useLanguage();
   const t = translations[lang].services;
   const services: ServiceItemData[] = t.items;
+  const isMobile = useIsMobile();
+  const stripHeight = isMobile ? STRIP_HEADER_HEIGHT_MOBILE : STRIP_HEADER_HEIGHT;
 
   return (
     <section
@@ -64,7 +81,7 @@ export const Services: React.FC = () => {
       <div className="space-y-12 sm:space-y-16">
         {services.map((item, index) => {
           const theme = STRIP_THEMES[index % STRIP_THEMES.length];
-          const topOffset = `calc(4.75rem + ${index * STRIP_HEADER_HEIGHT}px)`;
+          const topOffset = `calc(${isMobile ? '4rem' : '4.75rem'} + ${index * stripHeight}px)`;
 
           return (
             <div
@@ -72,13 +89,13 @@ export const Services: React.FC = () => {
               className={`sticky w-full transition-all duration-300 ${theme.bg} ${theme.text} ${theme.shadow} border-t ${theme.border}`}
               style={{ top: topOffset }}
             >
-              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 min-h-[320px] sm:min-h-[380px] lg:min-h-[420px]">
+              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 min-h-0 sm:min-h-[380px] lg:min-h-[420px]">
                 
                 {/* GRID 3 CỘT: STT | TIÊU ĐỀ + MÔ TẢ | HÌNH ẢNH */}
                 <div className="grid grid-cols-12 gap-4 lg:gap-8 items-start">
                   
                   {/* CỘT 1: SỐ THỨ TỰ (01, 02...) - Căn giữa trong dải 72px */}
-                  <div className="col-span-2 sm:col-span-1 h-[72px] flex items-center">
+                  <div className="col-span-2 sm:col-span-1 h-14 sm:h-[72px] flex items-center">
                     <span className="font-mono text-base sm:text-lg lg:text-xl font-medium opacity-60">
                       {item.number}
                     </span>
@@ -87,21 +104,21 @@ export const Services: React.FC = () => {
                   {/* CỘT 2: TIÊU ĐỀ & MÔ TẢ CHI TIẾT */}
                   <div className="col-span-10 sm:col-span-6 lg:col-span-6 flex flex-col justify-start">
                     {/* Tiêu đề luôn nằm trọn vẹn trong h-[72px], không bao giờ bị card sau che lấp */}
-                    <div className="h-[72px] flex items-center pr-2">
+                    <div className="h-14 sm:h-[72px] flex items-center pr-2">
                       <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-normal leading-tight">
                         {item.title}
                       </h3>
                     </div>
 
                     {/* Đoạn văn mô tả chi tiết: hiển thị ở card active, tự động bị che khi card tiếp theo trượt lên */}
-                    <div className="pt-2 sm:pt-4 pb-8 sm:pb-12 pr-4">
+                    <div className="pt-1 sm:pt-4 pb-6 sm:pb-12 pr-0 sm:pr-4">
                       <p className="text-sm sm:text-base lg:text-lg leading-relaxed opacity-85 font-light max-w-xl">
                         {item.description}
                       </p>
 
                       {/* Ảnh hiển thị trên mobile khi card đang active */}
                       <div className="sm:hidden pt-4 pb-2">
-                        <div className="relative w-full h-48 overflow-hidden rounded-lg shadow-sm border border-black/5">
+                        <div className="relative w-full h-40 overflow-hidden rounded-lg shadow-sm border border-black/5">
                           <img
                             src={item.image}
                             alt={item.title}

@@ -124,7 +124,7 @@ export const Header: React.FC = () => {
           : 'bg-transparent py-4 sm:py-5 text-ivory'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-4 min-[360px]:px-6 sm:px-8 lg:px-12 flex items-center justify-between">
 
         {/* ── DESKTOP LUXURY ATELIER LAYOUT (NATURAL HARMONIC GAPS) ── */}
         <div className="hidden lg:flex items-center w-full">
@@ -251,29 +251,29 @@ export const Header: React.FC = () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
-            className="flex items-center gap-2.5 group focus:outline-none"
+            className="flex items-center gap-2 min-[360px]:gap-2.5 min-w-0 group focus:outline-none"
             aria-label="HOÀNG SƠN Furniture"
           >
             <img
               src="/assets/logo.png"
               alt="Hoàng Sơn Furniture"
               className={`${
-                isLightHeader ? 'h-10' : 'h-11'
-              } w-auto object-contain transition-all duration-300 ${
+                isLightHeader ? 'h-8 min-[360px]:h-10' : 'h-9 min-[360px]:h-11'
+              } w-auto shrink-0 object-contain transition-all duration-300 ${
                 !isLightHeader ? 'brightness-0 invert drop-shadow-sm' : ''
               }`}
             />
-            <div className="flex flex-col text-left">
-              <span className="font-serif text-lg font-medium tracking-wider uppercase leading-none">
+            <div className="flex flex-col text-left min-w-0">
+              <span className="font-serif text-base min-[360px]:text-lg font-medium tracking-wide min-[360px]:tracking-wider uppercase leading-none whitespace-nowrap">
                 HOÀNG SƠN
               </span>
-              <span className="text-[8.5px] tracking-widest uppercase opacity-75 font-normal mt-0.5 leading-none">
+              <span className="hidden min-[360px]:block text-[8.5px] tracking-widest uppercase opacity-75 font-normal mt-0.5 leading-none">
                 {t.sublogo}
               </span>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 min-[360px]:gap-2.5 shrink-0">
             <div className={`inline-flex items-center p-0.5 rounded-full border text-[11px] font-medium ${
               isLightHeader
                 ? 'border-chocolate/20 bg-chocolate/5 text-chocolate'
@@ -325,7 +325,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="lg:hidden bg-ivory text-chocolate border-b border-beige/40 px-6 pt-4 pb-6 shadow-xl animate-fade-in">
+        <div id="mobile-navigation" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-ivory text-chocolate border-b border-beige/40 px-6 pt-4 pb-6 shadow-xl animate-fade-in">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => {
               const isActive = link.isRoute
