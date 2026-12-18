@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Chọn & Thử Font Trực Quan - Hoàng Sơn Wood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&family=Arsenal:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Encode+Sans+Semi+Condensed:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&family=Pathway+Extreme:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Beautique Display';
+      src: url('/fonts/BeautiqueDisplay-CondensedMedium.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #140E0A;
+      color: #F8F5EF;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP HEADER BAR */
+    header {
+      background: rgba(26, 18, 13, 0.95);
+      border-bottom: 1px solid rgba(216, 198, 173, 0.2);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #D8C6AD;
+      text-transform: uppercase;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .copy-btn {
+      background: #D8C6AD;
+      color: #22130B;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(216, 198, 173, 0.3);
+    }
+    .external-link {
+      color: #D8C6AD;
+      font-size: 12.5px;
+      text-decoration: underline;
+      opacity: 0.85;
+      padding: 6px 10px;
+    }
+    .external-link:hover { opacity: 1; }
+
+    /* MAIN CONTAINER (2 COLUMNS: CONTROLS & LIVE HERO) */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      flex: 1;
+      height: calc(100vh - 65px);
+    }
+    @media (max-width: 960px) {
+      .app-layout { grid-template-columns: 1fr; height: auto; }
+    }
+
+    /* LEFT SIDEBAR: FONT PICKER & CONTROLS */
+    .sidebar {
+      background: #1A130F;
+      border-right: 1px solid rgba(216, 198, 173, 0.15);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .control-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(216, 198, 173, 0.12);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .control-box label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #D8C6AD;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #D8C6AD;
+    }
+    .val-display {
+      font-family: monospace;
+      font-size: 12px;
+      color: #A89A8E;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* FONT LIST GROUPS */
+    .font-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8C7D70;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .font-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(216, 198, 173, 0.15);
+      color: #F8F5EF;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .font-btn:hover {
+      background: rgba(216, 198, 173, 0.1);
+      border-color: #D8C6AD;
+    }
+    .font-btn.active {
+      background: #D8C6AD;
+      color: #22130B;
+      font-weight: 700;
+      border-color: #D8C6AD;
+      box-shadow: 0 4px 12px rgba(216, 198, 173, 0.25);
+    }
+    .font-btn .f-name { font-size: 14px; }
+    .font-btn .f-badge {
+      font-size: 10px;
+      background: rgba(0,0,0,0.25);
+      color: inherit;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .font-btn.active .f-badge {
+      background: rgba(34, 19, 11, 0.2);
+    }
+
+    /* RIGHT MAIN VIEW: LIVE HERO PREVIEW */
+    .stage {
+      position: relative;
+      background-image: url('/assets/homepage-team.jpg');
+      background-size: cover;
+      background-position: center 60%;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-end;
+      padding: 80px 60px;
+      overflow-y: auto;
+    }
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(34, 19, 11, 0.92) 0%, rgba(53, 31, 20, 0.45) 50%, rgba(34, 19, 11, 0.85) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      text-align: right;
+    }
+    .current-font-pill {
+      display: inline-block;
+      background: rgba(216, 198, 173, 0.15);
+      border: 1px solid rgba(216, 198, 173, 0.3);
+      color: #D8C6AD;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+    #preview-title {
+      font-size: 42px;
+      line-height: 1.25;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+      transition: font-family 0.15s, letter-spacing 0.1s, font-size 0.1s;
+      outline: none;
+    }
+    #preview-title:hover {
+      border: 1px dashed rgba(216, 198, 173, 0.4);
+      border-radius: 6px;
+      padding: 2px 4px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(248, 245, 239, 0.92);
+      margin-bottom: 24px;
+      max-width: 680px;
+      margin-left: auto;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .btn-beige {
+      background: #D8C6AD;
+      color: #22130B;
+      padding: 10px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+    .btn-outline {
+      border: 1px solid rgba(248, 245, 239, 0.7);
+      color: #F8F5EF;
+      padding: 10px 22px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+
+    /* TOAST NOTIFICATION */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #D8C6AD;
+      color: #22130B;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-title">
+      <span>📐</span>
+      <h1>Bảng Thử & Chọn Font Trực Quan Hoàng Sơn</h1>
+    </div>
+    <div class="header-actions">
+      <button class="copy-btn" onclick="copyFontConfig()">
+        <span>📋</span> Sao Chép Tên Font Đã Chọn
+      </button>
+      <a href="https://fonts.google.com/?subset=vietnamese&preview.text=%C4%90%E1%BB%91i%20t%C3%A1c%20s%E1%BA%A3n%20xu%E1%BA%A5t%20n%E1%BB%99i%20th%E1%BA%A5t%20g%E1%BB%97%20t%E1%BB%B1%20nhi%C3%AAn" target="_blank" class="external-link">
+        Mở Google Fonts ↗
+      </a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- SLIDERS -->
+      <div class="control-box">
+        <label>Khoảng Cách Chữ (Gap / Spacing)</label>
+        <div class="slider-row">
+          <input type="range" id="tracking-slider" min="-0.04" max="0.08" step="0.005" value="0.015" oninput="updateTracking(this.value)">
+          <span class="val-display" id="tracking-val">+0.015em</span>
+        </div>
+      </div>
+
+      <div class="control-box">
+        <label>Cỡ Chữ (Font Size)</label>
+        <div class="slider-row">
+          <input type="range" id="size-slider" min="30" max="54" step="1" value="42" oninput="updateSize(this.value)">
+          <span class="val-display" id="size-val">42px</span>
+        </div>
+      </div>
+
+      <div class="control-box">
+        <label>Độ Đậm (Font Weight)</label>
+        <div class="slider-row">
+          <input type="range" id="weight-slider" min="400" max="700" step="100" value="600" oninput="updateWeight(this.value)">
+          <span class="val-display" id="weight-val">600 (Semi)</span>
+        </div>
+      </div>
+
+      <!-- FONT LIST: DÁNG CAO DÀI (SANS) -->
+      <div class="font-group-title">📐 Dáng Thon Dài Hiện Đại (Sans-serif)</div>
+      
+      <button class="font-btn active" onclick="selectFont('Barlow Semi Condensed', 'sans-serif', '+0.015em', 600, this)">
+        <span class="f-name">Barlow Semi Condensed</span>
+        <span class="f-badge">Khuyên Dùng ⭐</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Afacad Flux', 'sans-serif', '+0.015em', 600, this)">
+        <span class="f-name">Afacad Flux</span>
+        <span class="f-badge">Bắc Âu Mới ⭐</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Arsenal', 'sans-serif', '+0.015em', 700, this)">
+        <span class="f-name">Arsenal</span>
+        <span class="f-badge">Thon Dài Mỹ Thuật</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Inter Tight', 'sans-serif', '+0.01em', 600, this)">
+        <span class="f-name">Inter Tight</span>
+        <span class="f-badge">Swiss Thon Gọn</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Encode Sans Semi Condensed', 'sans-serif', '+0.02em', 600, this)">
+        <span class="f-name">Encode Sans Semi Cond</span>
+        <span class="f-badge">Thẳng Tắp</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Pathway Extreme', 'sans-serif', '+0.015em', 600, this)">
+        <span class="f-name">Pathway Extreme</span>
+        <span class="f-badge">Kiến Trúc</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Oswald', 'sans-serif', '+0.04em', 500, this)">
+        <span class="f-name">Oswald</span>
+        <span class="f-badge">Cao Sừng Sững</span>
+      </button>
+
+      <!-- FONT LIST: DÁNG CAO CÓ CHÂN (SERIF) -->
+      <div class="font-group-title" style="margin-top: 16px;">🏛️ Dáng Thon Dài Có Chân (Serif Quý Tộc)</div>
+
+      <button class="font-btn" onclick="selectFont('Cormorant Garamond', 'serif', '+0.02em', 600, this)">
+        <span class="f-name">Cormorant Garamond</span>
+        <span class="f-badge">Quý Tộc Xưởng Mộc ⭐</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Spectral', 'serif', '+0.015em', 600, this)">
+        <span class="f-name">Spectral</span>
+        <span class="f-badge">Tạp Chí Châu Âu</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Playfair Display', 'serif', '+0.01em', 600, this)">
+        <span class="f-name">Playfair Display</span>
+        <span class="f-badge">Thời Thượng</span>
+      </button>
+
+      <!-- FONT LIST: FONT GỐC BAN ĐẦU -->
+      <div class="font-group-title" style="margin-top: 16px;">💎 Font Ban Đầu Của Web (Giãn Thoáng)</div>
+
+      <button class="font-btn" onclick="selectFont('Beautique Display', 'serif', '+0.06em', 500, this)">
+        <span class="f-name">Beautique Display</span>
+        <span class="f-badge">Dáng Cực Dài (Giãn Thoáng)</span>
+      </button>
+
+      <!-- FONT LIST: DÁNG TRÒN KINH ĐIỂN -->
+      <div class="font-group-title" style="margin-top: 16px;">🌿 Nhóm Dáng Chữ Tròn Thoáng</div>
+
+      <button class="font-btn" onclick="selectFont('Montserrat', 'sans-serif', '0em', 600, this)">
+        <span class="f-name">Montserrat</span>
+        <span class="f-badge">Bề Ngang Rộng</span>
+      </button>
+
+      <button class="font-btn" onclick="selectFont('Be Vietnam Pro', 'sans-serif', '0em', 600, this)">
+        <span class="f-name">Be Vietnam Pro</span>
+        <span class="f-badge">Chuẩn Việt</span>
+      </button>
+
+    </div>
+
+    <!-- RIGHT STAGE: LIVE PREVIEW -->
+    <div class="stage">
+      <div class="stage-overlay"></div>
+      <div class="hero-content">
+        <div class="current-font-pill" id="current-badge">
+          Đang xem: Barlow Semi Condensed (600) — Spacing: +0.015em
+        </div>
+        <h1 id="preview-title" contenteditable="true" spellcheck="false">
+          Đối tác sản xuất nội thất gỗ tự nhiên<br>
+          tin cậy của các thương hiệu toàn cầu.
+        </h1>
+        <p class="hero-sub">
+          Gia công OEM/ODM theo tiêu chuẩn xuất khẩu Âu – Mỹ. Sở hữu dây chuyền công nghệ cao, nghệ nhân mộc truyền thống và nguồn gỗ đạt chuẩn quốc tế FSC.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-beige">Dự Án Tiêu Biểu</a>
+          <a href="#services" class="btn-outline">Dịch Vụ Gia Công</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast">
+    <span>✓</span> Đã sao chép tên font! Hãy dán (Paste) vào chat gửi cho mình nhé.
+  </div>
+
+  <script>
+    let currentFont = 'Barlow Semi Condensed';
+    let currentCategory = 'sans-serif';
+    let currentSpacing = 0.015;
+    let currentWeight = 600;
+    let currentSize = 42;
+
+    const titleEl = document.getElementById('preview-title');
+    const badgeEl = document.getElementById('current-badge');
+    const trackingSlider = document.getElementById('tracking-slider');
+    const trackingVal = document.getElementById('tracking-val');
+    const weightSlider = document.getElementById('weight-slider');
+    const weightVal = document.getElementById('weight-val');
+    const sizeSlider = document.getElementById('size-slider');
+    const sizeVal = document.getElementById('size-val');
+
+    function selectFont(name, cat, spacingStr, weight, btn) {
+      currentFont = name;
+      currentCategory = cat;
+      currentWeight = weight;
+      currentSpacing = parseFloat(spacingStr);
+
+      // Update UI buttons
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      // Update sliders
+      trackingSlider.value = currentSpacing;
+      trackingVal.innerText = (currentSpacing >= 0 ? '+' : '') + currentSpacing + 'em';
+
+      weightSlider.value = currentWeight;
+      weightVal.innerText = currentWeight;
+
+      applyStyles();
+    }
+
+    function updateTracking(val) {
+      currentSpacing = parseFloat(val);
+      trackingVal.innerText = (currentSpacing >= 0 ? '+' : '') + currentSpacing + 'em';
+      applyStyles();
+    }
+
+    function updateWeight(val) {
+      currentWeight = parseInt(val);
+      weightVal.innerText = currentWeight;
+      applyStyles();
+    }
+
+    function updateSize(val) {
+      currentSize = parseInt(val);
+      sizeVal.innerText = currentSize + 'px';
+      applyStyles();
+    }
+
+    function applyStyles() {
+      titleEl.style.fontFamily = `"${currentFont}", ${currentCategory}`;
+      titleEl.style.letterSpacing = currentSpacing + 'em';
+      titleEl.style.fontWeight = currentWeight;
+      titleEl.style.fontSize = currentSize + 'px';
+
+      const sign = currentSpacing >= 0 ? '+' : '';
+      badgeEl.innerText = `Đang xem: ${currentFont} (${currentWeight}) — Spacing: ${sign}${currentSpacing}em`;
+    }
+
+    function copyFontConfig() {
+      const sign = currentSpacing >= 0 ? '+' : '';
+      const textToCopy = `Tôi chọn font: ${currentFont} (Weight: ${currentWeight}, Spacing: ${sign}${currentSpacing}em)`;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      });
+    }
+
+    // Init
+    applyStyles();
+  </script>
+</body>
+</html>

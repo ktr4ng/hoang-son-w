@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    color: #351F14;
+    background-color: #F8F5EF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-display {
+    font-family: 'Prompt', system-ui, sans-serif !important;
+    letter-spacing: 0;
+    word-spacing: -0.14em; /* Prompt có khoảng trắng giữa các từ rất rộng */
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 200 !important;
+  }
+}
+
+/* Font chữ thường: Sarabun (cặp số 22) */
+.font-sans {
+  font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+}
+
+/* Thanh cuộn tự nhiên, tinh tế */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C6AD;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A2E1F;
+}
+
+/* Subtle fade in for modals */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Chân tủ vát gỗ 3D */
+.clip-leg-left {
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%);
+}
+
+.clip-leg-right {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 25% 100%);
+}
+
+/* Loop Scroll Ngang (Infinite Marquee) cho Khách hàng */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+section[id], #projects, #clients {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-spin, .animate-fade-in { animation: none; }
+}

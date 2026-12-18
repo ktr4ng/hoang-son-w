@@ -1,0 +1,1043 @@
+export interface ServiceItemData {
+  id: string;
+  category: 'oem' | 'sourcing' | 'equipment';
+  categoryLabel: string;
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  badge?: string;
+  isFeatured?: boolean;
+  highlights?: string[];
+}
+
+export interface ProductItemData {
+  id: string;
+  type: 'indoor' | 'outdoor' | string;
+  category: string;
+  title: string;
+  badge: string;
+  material: string;
+  finish: string;
+  image: string;
+  description: string;
+  specs: {
+    woodType: string;
+    jointType: string;
+    moisture: string;
+    durability: string;
+  };
+}
+
+export const translations = {
+  vi: {
+    nav: {
+      about: 'Giới thiệu',
+      products: 'Sản phẩm',
+      projects: 'Dự án',
+      services: 'Dịch vụ',
+      clients: 'Khách hàng & Đối tác',
+      process: 'Quy trình',
+      contact: 'Liên hệ',
+      cta: 'Hợp tác sản xuất',
+      sublogo: 'Nội thất gỗ & Gia công OEM',
+    },
+    hero: {
+      badge: 'ĐỐI TÁC GIA CÔNG NỘI THẤT XUẤT KHẨU • EST. 2001',
+      h1_main: 'Đối tác sản xuất nội thất gỗ tự nhiên',
+      h1_italic: 'tin cậy của các thương hiệu toàn cầu.',
+      sub: 'Hơn 25 năm kinh nghiệm trong lĩnh vực gia công OEM đồ gỗ xuất khẩu.',
+      btn_projects: 'Bộ sưu tập tiêu biểu',
+      btn_services: 'Năng lực sản xuất',
+      footer_note: 'Gia công nội thất gỗ tự nhiên OEM theo tiêu chuẩn xuất khẩu',
+      explore: 'Khám phá',
+    },
+    about: {
+      heading: 'Giới thiệu',
+      p1: 'Hoàng Sơn Furniture được thành lập từ năm 2001, bắt đầu từ một gia đình có truyền thống làm nghề mộc lâu đời tại La Xuyên một làng nghề nổi tiếng với tình yêu và sự gắn bó với gỗ.',
+      p2: 'Với chúng tôi, làm nội thất không chỉ là một công việc. Đó là một nghề được truyền lại qua nhiều thế hệ từ đôi tay của những người thợ lành nghề đến từng sản phẩm được tạo nên ngày hôm nay.',
+      p3: 'Qua nhiều năm, Hoàng Sơn kết hợp kỹ thuật mộc truyền thống với quy trình sản xuất hiện đại để tạo ra những sản phẩm nội thất tự nhiên, chỉn chu và bền đẹp. Dù là một sản phẩm được thiết kế riêng hay một dự án lớn, chúng tôi luôn chăm chút từng bước, từ việc lựa chọn chất liệu đến những chi tiết hoàn thiện cuối cùng. Chúng tôi tin rằng một món đồ nội thất tốt không chỉ đơn giản là lấp đầy một khoảng trống. Nó nên là thứ thật sự thuộc về không gian đó mang lại sự ấm áp, cá tính và một phần câu chuyện của những người đã tạo nên nó.',
+      tagline: 'Craftsmanship. Quality. Partnership.',
+      alt_craftsman: 'Nghệ nhân mộc Hoàng Sơn đang gia công chi tiết gỗ',
+    },
+    brandStory: {
+      heading: 'Một hành trình được xây dựng từ sự tận tâm.',
+      caption: 'Khám phá câu chuyện và năng lực sản xuất của Hoàng Sơn.',
+      badge: 'Nhà máy & Xưởng sản xuất Hoàng Sơn',
+      click_to_view: 'Nhấp vào ảnh để xem toàn cảnh không gian nhà xưởng',
+    },
+    products: {
+      heading: 'Bộ sưu tập sản phẩm',
+      sub: 'Chuyên gia công OEM các dòng sản phẩm gỗ tự nhiên cho cả không gian trong nhà (Indoor) và ngoài trời (Outdoor).',
+      mode_indoor: 'Nội thất trong nhà (Indoor)',
+      mode_outdoor: 'Ngoại thất ngoài trời (Outdoor)',
+      indoor_tagline: 'Vân gỗ Sồi & Óc Chó tự nhiên • Mộng mộc chuẩn xác • Bề mặt mịn màng êm mắt',
+      outdoor_tagline: 'Gỗ Teak & Tràm biến tính • Chống thấm, kháng tia UV • Phụ kiện Inox 304 không rỉ',
+      filter_all: 'Tất cả',
+      view_details: 'Xem chi tiết',
+      quick_inquire: 'Yêu cầu báo giá mẫu này',
+      material_label: 'Vật liệu chính:',
+      finish_label: 'Sơn & Hoàn thiện:',
+      standard_label: 'Tiêu chuẩn gia công:',
+      spec_wood: 'Loại gỗ:',
+      spec_joint: 'Kết cấu mộng:',
+      spec_moisture: 'Độ ẩm tiêu chuẩn:',
+      spec_durability: 'Độ bền & Chịu lực:',
+      close: 'Đóng',
+      categories_indoor: ['Tất cả', 'Bàn ăn', 'Ghế ăn & Thư giãn', 'Tủ & Credenza', 'Bàn trà & Kệ'],
+      categories_outdoor: ['Tất cả', 'Bàn ghế sân vườn', 'Ghế tắm nắng hồ bơi', 'Sofa ngoài trời', 'Bàn bar & Ghế đôn'],
+      items: [
+        {
+          id: 'ind-1',
+          type: 'indoor',
+          category: 'Bàn ăn',
+          title: 'Bàn ăn khối gỗ Sồi vát cạnh Chamfer',
+          badge: 'INDOOR • SOLID OAK',
+          material: 'Gỗ Sồi trắng Bắc Mỹ (FAS White Oak)',
+          finish: 'Sơn PU gốc nước mờ 5%, giữ vân tự nhiên',
+          image: '/assets/projects/project-02.jpg',
+          description: 'Mặt bàn nguyên tấm vân tuyển chọn, góc vát 45° thanh thoát, liên kết mộng gỗ kiên cố chịu tải trọng cao.',
+          specs: {
+            woodType: 'Gỗ Sồi trắng FAS nhập khẩu',
+            jointType: 'Mộng âm dương (Mortise & Tenon)',
+            moisture: 'Độ ẩm sấy tiêu chuẩn 8% - 10%',
+            durability: 'Tiêu chuẩn chịu lực xuất khẩu Châu Âu & Mỹ'
+          }
+        },
+        {
+          id: 'ind-2',
+          type: 'indoor',
+          category: 'Ghế ăn & Thư giãn',
+          title: 'Ghế ăn tựa cong công thái học Japandi',
+          badge: 'INDOOR • ARTISAN CHAIR',
+          material: 'Gỗ Tần bì & Sồi tự nhiên',
+          finish: 'Lau dầu mộc thẩm thấu bảo vệ thớ gỗ',
+          image: '/assets/projects/project-01.jpg',
+          description: 'Lưng ghế uốn cong ôm lưng theo công thái học, chân côn vuốt nhẹ tinh tế, phù hợp cho resort và căn hộ cao cấp.',
+          specs: {
+            woodType: 'Gỗ Tần bì (Ash) / Sồi (Oak)',
+            jointType: 'Mộng chốt gỗ cứng gia cố keo tiêu chuẩn D4',
+            moisture: 'Độ ẩm 8% - 10%',
+            durability: 'Kết cấu chịu tải > 180kg'
+          }
+        },
+        {
+          id: 'ind-3',
+          type: 'indoor',
+          category: 'Tủ & Credenza',
+          title: 'Tủ Credenza nan gỗ trượt tinh xảo',
+          badge: 'INDOOR • BESPOKE STORAGE',
+          material: 'Gỗ Sồi tự nhiên & Khung chịu lực',
+          finish: 'Sơn NC bóng mờ chống ố ẩm',
+          image: '/assets/projects/project-03.webp',
+          description: 'Hệ cánh trượt thanh nan phay rãnh CNC tinh xảo, ray trượt gỗ êm mượt, lưu trữ tối ưu cho phòng khách sang trọng.',
+          specs: {
+            woodType: 'Gỗ Sồi tuyển vân đồng màu',
+            jointType: 'Mộng mang cá (Dovetail) cho ngăn kéo',
+            moisture: 'Kiểm soát co ngót chống cong vênh',
+            durability: 'Bản lề và ray giảm chấn cao cấp'
+          }
+        },
+        {
+          id: 'ind-4',
+          type: 'indoor',
+          category: 'Ghế ăn & Thư giãn',
+          title: 'Ghế thư giãn Lounge & Bàn trà mộc',
+          badge: 'INDOOR • RELAX LIVING',
+          material: 'Gỗ Tự Nhiên & Nệm nỉ chống nhăn',
+          finish: 'Sơn lót 3 lớp, chống trầy xước nhẹ',
+          image: '/assets/projects/project-04.jpg',
+          description: 'Góc nghiêng lưng ghế tạo cảm giác thư thái tối đa, kết hợp hoàn hảo cùng bàn trà mộc mạc trong phòng khách.',
+          specs: {
+            woodType: 'Gỗ cứng tự nhiên bền bỉ',
+            jointType: 'Khung mộng đôi chịu lực cao',
+            moisture: 'Độ ẩm ổn định 10%',
+            durability: 'Nệm mút bọt lạnh D40 đàn hồi cao'
+          }
+        },
+        {
+          id: 'ind-5',
+          type: 'indoor',
+          category: 'Bàn trà & Kệ',
+          title: 'Hệ kệ sách modular âm tường kiến trúc',
+          badge: 'INDOOR • MODULAR ARCH',
+          material: 'Gỗ Sồi xẻ FAS nguyên khối',
+          finish: 'Phủ sáp tự nhiên thân thiện môi trường',
+          image: '/assets/projects/project-05.webp',
+          description: 'Thiết kế module linh hoạt ghép nối chuẩn xác theo bản vẽ kiến trúc, chịu lực nặng cho sách và đồ sưu tầm nghệ thuật.',
+          specs: {
+            woodType: 'Gỗ Sồi tự nhiên 100%',
+            jointType: 'Khóa cam & mộng chốt âm hiện đại',
+            moisture: 'Độ ẩm sấy buồng 9% ± 1%',
+            durability: 'Chịu tải mỗi đợt kệ > 45kg'
+          }
+        },
+        {
+          id: 'ind-6',
+          type: 'indoor',
+          category: 'Tủ & Credenza',
+          title: 'Tủ Sideboard 4 khoang lưu trữ phòng ăn',
+          badge: 'INDOOR • DINING SIDEBOARD',
+          material: 'Gỗ Sồi FAS & Gỗ Óc Chó điểm nhấn',
+          finish: 'Sơn PU siêu mờ giữ trọn chất mộc',
+          image: '/assets/services/service-04.webp',
+          description: 'Bố cục ngăn kéo và cánh mở cân xứng, tay nắm âm phay tinh tế, bề mặt láng mịn sang trọng chuẩn không gian Âu Mỹ.',
+          specs: {
+            woodType: 'Gỗ Sồi xẻ sấy tiêu chuẩn xuất khẩu',
+            jointType: 'Mộng đuôi én thủ công tinh xảo',
+            moisture: 'Độ ẩm 8% - 10%',
+            durability: 'Ray trượt ẩn giảm chấn tải nặng'
+          }
+        },
+        {
+          id: 'out-1',
+          type: 'outdoor',
+          category: 'Bàn ghế sân vườn',
+          title: 'Bộ bàn ghế sân vườn Teak chống thời tiết',
+          badge: 'OUTDOOR • TEAK PATIO SET',
+          material: 'Gỗ Teak (Giá Tỵ) tuyển chọn nhóm 1',
+          finish: 'Phủ dầu Teak Oil chống nước & tia UV',
+          image: '/assets/services/service-01.jpg',
+          description: 'Dòng sản phẩm chuyên dụng cho sân vườn ngoài trời, chịu mưa nắng khắc nghiệt nhờ hàm lượng tinh dầu tự nhiên chống mục nát.',
+          specs: {
+            woodType: 'Gỗ Teak già tuổi tự nhiên',
+            jointType: 'Mộng mộc ngoài trời chốt chêm gỗ',
+            moisture: 'Độ ẩm sấy cân bằng ngoài trời 12% - 14%',
+            durability: 'Phụ kiện bu lông ốc vít Inox 304 không rỉ'
+          }
+        },
+        {
+          id: 'out-2',
+          type: 'outdoor',
+          category: 'Ghế tắm nắng hồ bơi',
+          title: 'Ghế tắm nắng hồ bơi Lounger nan thoáng',
+          badge: 'OUTDOOR • POOL SUNBED',
+          material: 'Gỗ Teak tự nhiên & Khung tràm biến tính',
+          finish: 'Dầu bảo dưỡng ngoài trời 2 lớp',
+          image: '/assets/services/service-02.jpg',
+          description: 'Lưng tựa chỉnh 4 cấp độ ngả lưng thoải mái, nan gỗ cách rãnh thoát nước mưa nhanh chóng, kèm bánh xe gỗ di chuyển nhẹ nhàng.',
+          specs: {
+            woodType: 'Gỗ Teak chịu nước 100%',
+            jointType: 'Khung mộng chịu lực va đập cao',
+            moisture: 'Cân bằng ẩm thích ứng nhiệt đới',
+            durability: 'Chống tia cực tím, kháng clo hồ bơi'
+          }
+        },
+        {
+          id: 'out-3',
+          type: 'outdoor',
+          category: 'Sofa ngoài trời',
+          title: 'Sofa góc sân vườn nệm chống thấm QuickDry',
+          badge: 'OUTDOOR • RESORT LOUNGE',
+          material: 'Khung gỗ Teak & Vải Olefin ngoài trời',
+          finish: 'Sơn phủ bảo vệ kháng nấm mốc chuyên sâu',
+          image: '/assets/services/service-03.jpg',
+          description: 'Khung gỗ Teak bề thế kết hợp nệm mút thoát nước nhanh QuickDry Foam, phù hợp cho resort biển và biệt thự sân vườn cao cấp.',
+          specs: {
+            woodType: 'Gỗ Teak tự nhiên kháng muối biển',
+            jointType: 'Mộng chốt inox gia cường ẩn',
+            moisture: 'Ổn định kích thước không cong vẹo',
+            durability: 'Vải bọc chống thấm nước, bền màu nắng'
+          }
+        },
+        {
+          id: 'out-4',
+          type: 'outdoor',
+          category: 'Bàn ghế sân vườn',
+          title: 'Ghế bành thư giãn hiên nhà nan chéo',
+          badge: 'OUTDOOR • PATIO ARMCHAIR',
+          material: 'Gỗ Tràm (Acacia) xuất khẩu loại 1',
+          finish: 'Lau dầu màu Teak tự nhiên 2 mặt',
+          image: '/assets/projects/project-04.jpg',
+          description: 'Gia công theo tiêu chuẩn xuất khẩu sang thị trường Mỹ, đường nan lưng chéo thông thoáng, tay vịn bo tròn êm ái.',
+          specs: {
+            woodType: 'Gỗ Tràm FSC chứng chỉ bền vững',
+            jointType: 'Mộng âm dương gia cố keo chịu nước D4',
+            moisture: 'Độ ẩm 12%',
+            durability: 'Chịu tải trọng thử nghiệm > 160kg'
+          }
+        },
+        {
+          id: 'out-5',
+          type: 'outdoor',
+          category: 'Bàn bar & Ghế đôn',
+          title: 'Bàn bar ngoài trời & Bộ 4 ghế đôn cao',
+          badge: 'OUTDOOR • BAR & BISTRO',
+          material: 'Gỗ Teak nguyên khối & Khung Inox 304',
+          finish: 'Hoàn thiện mộc mạ dầu bảo vệ UV',
+          image: '/assets/hero-factory-kitchen-backup.webp',
+          description: 'Thiết kế cao ráo cho khu vực BBQ ngoài trời, quầy bar hồ bơi hoặc rooftop resort, phong cách khỏe khoắn và phóng khoáng.',
+          specs: {
+            woodType: 'Gỗ Teak chọn lọc không mắt chết',
+            jointType: 'Mặt nan hở 5mm thoát nước bề mặt',
+            moisture: 'Chống nứt nẻ dưới ánh nắng trực tiếp',
+            durability: 'Chân bọc nút cao su chống trượt'
+          }
+        },
+        {
+          id: 'out-6',
+          type: 'outdoor',
+          category: 'Bàn ghế sân vườn',
+          title: 'Ghế băng dài ban công mộng gỗ Teak',
+          badge: 'OUTDOOR • GARDEN BENCH',
+          material: 'Gỗ Teak tự nhiên nguyên tấm',
+          finish: 'Dầu bảo vệ thớ gỗ ngoài trời chuyên dụng',
+          image: '/assets/projects/project-01.jpg',
+          description: 'Băng ghế dài 1m6 sức chứa 3-4 người ngồi, liên kết mộng mộc truyền thống vững chắc, tạo điểm nhấn thư thái giữa thiên nhiên.',
+          specs: {
+            woodType: 'Gỗ Teak tự nhiên tuổi thọ 25+ năm',
+            jointType: 'Mộng mộc ghép kín không lộ ốc',
+            moisture: 'Chuẩn sấy ngoài trời 12% - 14%',
+            durability: 'Chịu tải trọng tĩnh > 350kg'
+          }
+        }
+      ]
+    },
+    projects: {
+      badge: 'Triển lãm & Bộ sưu tập mẫu',
+      heading: 'Dự án chế tác',
+      sub: 'Mỗi ngăn kéo là một sản phẩm đại diện cho năng lực gia công tỉ mỉ, chất lượng hoàn thiện bề mặt và độ bền vượt thời gian của Hoàng Sơn.',
+      hint: 'Kéo chuột để xoay 360 độ - Hover vào từng ngăn để mở ra tác phẩm',
+      drawer: 'Ngăn',
+      click_enlarge: 'Nhấp để phóng to',
+      material_label: 'Vật liệu:',
+      close: 'Đóng',
+      items: [
+        {
+          id: 'drawer-0',
+          drawerNumber: '01',
+          title: 'Tủ ngăn kéo 7 ngăn phong cách tối giản',
+          category: 'Tủ & Kệ lưu trữ',
+          material: 'Gỗ tự nhiên sơn kem mờ & Tay nắm đồng cổ',
+          image: '/assets/projects/serene-neutral-dresser.webp',
+          description: 'Thiết kế 7 ngăn kéo đa tầng phân cấp khoa học, chân vuốt thuôn thanh thoát kết hợp tay nắm đồng thả rơi cổ điển.',
+        },
+        {
+          id: 'drawer-1',
+          drawerNumber: '02',
+          title: 'Bàn ăn tròn chân trụ tiện điêu khắc',
+          category: 'Bàn ghế phòng ăn',
+          material: 'Gỗ Sồi xẻ nguyên khối tông nâu trầm ấm',
+          image: '/assets/projects/warm-dining-room-table.webp',
+          description: 'Mặt bàn tròn dày dặn đặt trên chân trụ tiện khối tròn vững chãi, đi kèm ghế tựa uốn cong công thái học bọc nệm thô mộc.',
+        },
+        {
+          id: 'drawer-2',
+          drawerNumber: '03',
+          title: 'Tủ Commode mặt lượn sóng sơn xanh Navy',
+          category: 'Nội thất phòng khách & phòng ngủ',
+          material: 'Gỗ tự nhiên sơn hoàn thiện Navy sâu & Tay nắm khoen đồng mạ vàng',
+          image: '/assets/projects/sunlit-navy-dresser.webp',
+          description: 'Đường cong mặt trước uốn lượn sóng mềm mại, yếm tủ uốn vòm duyên dáng và tay nắm khoen tròn đúc đồng sang trọng.',
+        },
+        {
+          id: 'drawer-3',
+          drawerNumber: '04',
+          title: 'Tủ trưng bày kính phào chỉ quả trám',
+          category: 'Tủ trưng bày & Kệ sách',
+          material: 'Gỗ tự nhiên sơn phủ xám tro mộc & Kính chia đố mỹ thuật',
+          image: '/assets/projects/gray-lattice-cabinet.webp',
+          description: 'Hệ cánh kính đố quả trám nghệ thuật, đỉnh tủ phào chỉ cổ điển bề thế kết hợp ngăn dưới cánh phẳng lưu trữ kín đáo.',
+        },
+        {
+          id: 'drawer-4',
+          drawerNumber: '05',
+          title: 'Tủ Console họa tiết vòng tròn lồng ghép',
+          category: 'Nội thất phòng khách & Lối vào',
+          material: 'Gỗ tự nhiên xử lý bề mặt giả cổ mộc mạc (Distressed Finish)',
+          image: '/assets/projects/antique-credenza-console.webp',
+          description: 'Mặt ngăn kéo trang trí họa tiết vòng tròn giao thoa chạm nổi thủ công, bề mặt vỗ màu hoài niệm đậm chất Atelier.',
+        },
+        {
+          id: 'drawer-5',
+          drawerNumber: '06',
+          title: 'Ghế băng sân vườn vòm cung Gothic',
+          category: 'Nội thất sân vườn & Hiên nhà',
+          material: 'Gỗ tự nhiên phủ sơn ngoại thất trắng tinh khôi chống thời tiết',
+          image: '/assets/projects/white-terrace-bench.webp',
+          description: 'Tựa lưng đục họa tiết vòm cung Gothic thanh thoát, kết cấu mộng ngậm mộc chắc chắn dành cho không gian hiên nhà và sân vườn.',
+        },
+        {
+          id: 'drawer-6',
+          drawerNumber: '07',
+          title: 'Kệ Console đối xứng 4 ngăn kéo mở',
+          category: 'Nội thất phòng khách & Lối vào',
+          material: 'Gỗ tự nhiên sơn kem thanh lịch & Đợt kệ lưu trữ 2 tầng',
+          image: '/assets/projects/symmetrical-cream-console.webp',
+          description: 'Thiết kế dài thanh thoát với 4 ngăn kéo trên và 2 tầng đợt thoáng bên dưới, phù hợp làm bàn console sau sofa hoặc kệ decor đại sảnh.',
+        },
+        {
+          id: 'drawer-7',
+          drawerNumber: '08',
+          title: 'Tủ Commode 2 ngăn chân uốn Cabriole',
+          category: 'Nội thất phòng khách & Phòng ngủ',
+          material: 'Gỗ tự nhiên sơn phủ kem sữa mộc mạc & Núm kim loại tròn',
+          image: '/assets/projects/cabriole-accent-commode.webp',
+          description: 'Đường nét cổ điển Pháp với 4 chân uốn cong Cabriole mềm mại, 2 ngăn kéo sâu lòng tiện dụng cho không gian phòng khách hoặc đầu giường.',
+        },
+      ],
+    },
+    clients: {
+      heading: 'Khách hàng',
+      sub: 'Xây dựng những mối quan hệ hợp tác bền vững bằng chất lượng và sự tin tưởng.',
+    },
+    services: {
+      heading: 'Dịch vụ sản xuất OEM',
+      sub: 'Quy trình gia công và sản xuất đồ gỗ OEM chuẩn hóa từ bản vẽ đến hậu mãi.',
+      tabs: {
+        all: 'Tất cả giai đoạn',
+        oem: 'Quy trình OEM',
+        sourcing: 'Ninh S&T',
+        equipment: 'Máy móc & Phần mềm',
+      },
+      items: [
+        {
+          id: 'inquiry-quotation',
+          category: 'oem' as const,
+          categoryLabel: 'Giai đoạn 01',
+          number: '01',
+          title: 'Inquiry & Quotation',
+          description: 'Lập kế hoạch thiết kế, đề xuất các phương án vật liệu, phương án kỹ thuật và báo giá chi tiết cho đối tác.',
+          image: '/assets/services/oem-01-inquiry.jpg',
+        },
+        {
+          id: 'po-pi-confirmed',
+          category: 'oem' as const,
+          categoryLabel: 'Giai đoạn 02',
+          number: '02',
+          title: 'PO or PI confirmed',
+          description: 'Thống nhất và xác nhận giá thành, tiếp nhận đơn đặt hàng (PO) và gửi lại hóa đơn chiếu lệ (PI) chính thức.',
+          image: '/assets/services/oem-02-popi.jpg',
+        },
+        {
+          id: 'payment-sampling',
+          category: 'oem' as const,
+          categoryLabel: 'Giai đoạn 03',
+          number: '03',
+          title: 'Payment & Sampling',
+          description: 'Tiếp nhận khoản thanh toán đặt cọc ban đầu và tiến hành triển khai sản xuất sản phẩm mẫu kiểm nghiệm.',
+          image: '/assets/services/oem-03-sampling.jpg',
+        },
+        {
+          id: 'mass-production',
+          category: 'oem' as const,
+          categoryLabel: 'Giai đoạn 04',
+          number: '04',
+          title: 'Mass Production',
+          description: 'Sau khi sản phẩm mẫu được phê duyệt nghiệm thu, nhà máy chính thức bước vào dây chuyền sản xuất hàng loạt.',
+          image: '/assets/services/oem-04-mass-production.jpg',
+        },
+        {
+          id: 'products-delivery',
+          category: 'oem' as const,
+          categoryLabel: 'Giai đoạn 05',
+          number: '05',
+          title: 'Products delivery',
+          description: 'Sắp xếp đóng gói và vận chuyển an toàn qua đường biển (FCL/LCL) hoặc đường hàng không tùy theo quy mô đơn hàng.',
+          image: '/assets/services/oem-05-delivery.webp',
+        },
+      ],
+    },
+    process: {
+      heading: 'Quy trình sản xuất OEM',
+      sub: 'Mỗi công đoạn đều được thực hiện với sự chú trọng đến kỹ thuật, độ chính xác và dung sai nghiêm ngặt.',
+      steps: [
+        {
+          num: '01',
+          title: 'Tiếp nhận bản vẽ & Bóc tách kỹ thuật',
+          desc: 'Trao đổi về thông số kỹ thuật, vật liệu gỗ, tiến độ và giải pháp gia công OEM tối ưu chi phí cho đối tác.',
+        },
+        {
+          num: '02',
+          title: 'Lựa chọn & Xử lý nguyên liệu gỗ',
+          desc: 'Tuyển chọn gỗ tự nhiên đạt chuẩn sấy ẩm 8-12%, phân loại vân và màu sắc đồng đều trước khi pha phôi.',
+        },
+        {
+          num: '03',
+          title: 'Gia công chính xác & Định hình mộng',
+          desc: 'Cắt gọt, tạo mộng âm dương, bào phay định hình theo dung sai cơ khí nghiêm ngặt.',
+        },
+        {
+          num: '04',
+          title: 'Lắp ráp kết cấu & Xử lý bề mặt mộc',
+          desc: 'Gắn kết cấu bằng keo chuyên dụng, chà nhám thô đến tinh từng góc cạnh để chuẩn bị hoàn thiện.',
+        },
+        {
+          num: '05',
+          title: 'Sơn phủ bảo vệ & Hoàn thiện tinh xảo',
+          desc: 'Phủ sơn PU, dầu lau thực vật an toàn, giữ trọn vẹn nét đẹp vân gỗ tự nhiên và chống ẩm mốc.',
+        },
+        {
+          num: '06',
+          title: 'Kiểm định KCS & Đóng gói xuất xưởng',
+          desc: 'Kiểm tra 100% dung sai, bề mặt, lắp thử nghiệm và đóng gói chuẩn chống trầy xước vận chuyển xa.',
+        },
+      ],
+    },
+    craftsmanship: {
+      badge: 'NGƯỜI THỢ MỘC',
+      quote_lead: 'Chúng tôi tin rằng, một sản phẩm nội thất có giá trị bền lâu không chỉ đến từ máy móc hiện đại, mà bắt nguồn từ sự thấu hiểu vật liệu và đôi bàn tay tỉ mỉ của người thợ.',
+      p1: 'Mỗi thanh gỗ đều có đặc tính, thớ vân và câu chuyện riêng. Người thợ mộc tại Hoàng Sơn lắng nghe từng thớ gỗ, nâng niu từng đường bào và hoàn thiện từng góc mộng bằng sự tập trung cao độ.',
+      p2: 'Sự kiên nhẫn và đam mê trong từng thao tác nhỏ nhất chính là cam kết chất lượng mà Hoàng Sơn gửi gắm đến khách hàng và đối tác.',
+      stats_exp: 'Năm kinh nghiệm trong ngành chế tác gỗ',
+      stats_export: 'Thị trường gia công tiêu chuẩn xuất khẩu',
+      stats_accuracy: 'Độ chính xác kỹ thuật mộng truyền thống',
+    },
+    contact: {
+      heading: 'Liên hệ',
+      sub: 'Kết nối với Hoàng Sơn để trao đổi về sản xuất OEM, tư vấn bóc tách bản vẽ kỹ thuật và giải pháp đồ gỗ cao cấp.',
+      company_name: 'CÔNG TY TNHH SX-TM HOÀNG SƠN',
+      factory_address_label: 'Trụ sở & Nhà máy sản xuất:',
+      factory_address_val: '80 Đ. Nguyễn Thị Minh Khai, Phường Dĩ An, TP. Dĩ An, Bình Dương, Việt Nam',
+      phone_label: 'Điện thoại bàn:',
+      phone_val: '+84 274 3731 636',
+      website_label: 'Website chính thức:',
+      website_val: 'hoangsonfurniture.com',
+      email_label: 'Email liên hệ:',
+      email_val: 'contact@hoangsonfurniture.com',
+      maps_code_label: 'Mã vị trí Maps:',
+      maps_code_val: 'WQ82+5J Dĩ An, Bình Dương',
+      hours_label: 'Giờ làm việc:',
+      hours_val: 'Thứ Hai — Thứ Bảy: 08:00 – 17:30',
+      oem_inquiry_badge: 'HỢP TÁC SẢN XUẤT OEM',
+      oem_inquiry_text: 'Chúng tôi sẵn sàng tiếp nhận các đơn hàng gia công OEM đồ gỗ tự nhiên, bóc tách kỹ thuật và sản xuất nội thất dự án theo tiêu chuẩn xuất khẩu.',
+      form_title: 'Gửi yêu cầu hợp tác',
+      form_subtitle: 'Vui lòng cung cấp thông tin dự án, chúng tôi sẽ phản hồi trong vòng 24 giờ.',
+      name_label: 'Họ và tên *',
+      name_placeholder: 'Nguyễn Văn A',
+      email_field_label: 'Email liên hệ *',
+      email_placeholder: 'partner@company.com',
+      phone_field_label: 'Số điện thoại',
+      phone_placeholder: '+84 900 000 000',
+      company_label: 'Tên công ty / Đơn vị',
+      company_placeholder: 'Công ty Cổ phần / Studio Thiết kế',
+      service_label: 'Mảng quan tâm',
+      service_placeholder: 'Chọn lĩnh vực dịch vụ...',
+      service_opt_oem: 'Sản xuất đồ gỗ OEM theo bản vẽ',
+      service_opt_sourcing: 'Dịch vụ Sourcing, Tính giá, QC (Ninh S&T)',
+      service_opt_glass: 'Cung cấp máy làm kính',
+      service_opt_ninhnet: 'Phần mềm quản lý xưởng Ninhnet',
+      service_opt_other: 'Yêu cầu hợp tác khác',
+      message_label: 'Nội dung chi tiết yêu cầu *',
+      message_placeholder: 'Mô tả nhu cầu số lượng, quy cách kỹ thuật, tiến độ mong muốn...',
+      submit_btn: 'Soạn email gửi xưởng Hoàng Sơn',
+      submitting: 'Đang gửi...',
+      success_title: 'Cảm ơn bạn đã gửi yêu cầu!',
+      success_desc: 'Đội ngũ Hoàng Sơn đã nhận được thông tin và sẽ liên hệ lại với bạn trong thời gian sớm nhất.',
+      send_another: 'Gửi thêm yêu cầu khác',
+    },
+    footer: {
+      tagline: 'Kiến tạo giá trị từ gỗ. Nhà sản xuất nội thất gỗ tự nhiên OEM, cung ứng kỹ thuật và giải pháp công nghệ tin cậy.',
+      nav_title: 'Điều hướng',
+      services_title: 'Lĩnh vực hoạt động',
+      contact_title: 'Liên hệ',
+      copyright: '© Hoàng Sơn Wood Manufacturing. Bảo lưu mọi quyền.',
+      back_to_top: 'Lên đầu trang',
+    },
+  },
+  en: {
+    nav: {
+      about: 'About',
+      products: 'Products',
+      projects: 'Projects',
+      services: 'Services',
+      clients: 'Clients & Partners',
+      process: 'Process',
+      contact: 'Contact',
+      cta: 'OEM Inquiry',
+      sublogo: 'Woodworking & OEM Manufacturing',
+    },
+    hero: {
+      badge: 'GLOBAL OEM FURNITURE MANUFACTURING • EST. 2001',
+      h1_main: 'Trusted Solid Timber Manufacturing Partner',
+      h1_italic: 'for Global Furniture Brands.',
+      sub: 'Over 25 years of specialized expertise in export-grade solid wood OEM manufacturing.',
+      btn_projects: 'Featured Collections',
+      btn_services: 'Manufacturing Capabilities',
+      footer_note: 'Export-grade OEM Solid Timber Furniture Manufacturing',
+      explore: 'Discover',
+    },
+    about: {
+      heading: 'About Us',
+      p1: 'Established in 2001, Hoang Son Furniture traces its roots to a generational woodworking family in La Xuyen, a renowned craft village celebrated for its profound love and heritage in fine timber.',
+      p2: 'To us, furniture crafting is never merely a job. It is a heritage passed down through generations, from the skilled hands of seasoned artisans to every piece crafted today.',
+      p3: 'Over the years, Hoang Son has blended traditional carpentry techniques with modern manufacturing processes to create natural, refined, and enduring furniture. Whether crafting bespoke designs or fulfilling large-scale projects, we meticulously oversee every step from raw timber selection to the finest finishing touches. We believe fine furniture should never just fill an empty space. It should truly belong there, bringing warmth, character, and a chapter of the artisans\' story.',
+      tagline: 'Craftsmanship. Quality. Partnership.',
+      alt_craftsman: 'Hoang Son master craftsman working with wood',
+    },
+    brandStory: {
+      heading: 'A Journey Built on Dedication.',
+      caption: 'Discover the heritage and production capabilities of Hoang Son.',
+      badge: 'Production Facility & Atelier',
+      click_to_view: 'Click image to inspect factory floor in fullscreen',
+    },
+    products: {
+      heading: 'Furniture Collections',
+      sub: 'Export-grade OEM wooden furniture collections engineered for both Indoor and Outdoor living.',
+      mode_indoor: 'Indoor Living',
+      mode_outdoor: 'Outdoor Living',
+      indoor_tagline: 'Selected White Oak & Walnut • Precision Mortise & Tenon • Silky Smooth Touch',
+      outdoor_tagline: 'Grade-A Teak & Treated Acacia • Waterproof & UV Shield • Stainless Steel 304 Hardware',
+      filter_all: 'All',
+      view_details: 'View Details',
+      quick_inquire: 'Inquire About This Model',
+      material_label: 'Primary Material:',
+      finish_label: 'Finishing & Coating:',
+      standard_label: 'Manufacturing Standard:',
+      spec_wood: 'Timber Species:',
+      spec_joint: 'Joinery Type:',
+      spec_moisture: 'Moisture Content:',
+      spec_durability: 'Load & Durability:',
+      close: 'Close',
+      categories_indoor: ['All', 'Dining Tables', 'Chairs & Loungers', 'Cabinets & Credenzas', 'Coffee Tables & Shelves'],
+      categories_outdoor: ['All', 'Patio Dining Sets', 'Poolside Loungers', 'Outdoor Sofas', 'Bar Sets & Benches'],
+      items: [
+        {
+          id: 'ind-1',
+          type: 'indoor',
+          category: 'Dining Tables',
+          title: 'Chamfer-Edge Solid Oak Dining Table',
+          badge: 'INDOOR • SOLID OAK',
+          material: 'American White Oak (FAS Grade)',
+          finish: '5% Matte Water-Based PU, Natural Grain Retention',
+          image: '/assets/projects/project-02.jpg',
+          description: 'Solid continuous timber tabletop with a subtle 45° chamfer profile, supported by robust mortise-and-tenon understructure.',
+          specs: {
+            woodType: 'Imported FAS White Oak',
+            jointType: 'Traditional Mortise & Tenon',
+            moisture: 'Kiln-dried 8% - 10%',
+            durability: 'Tested for European & US structural standards'
+          }
+        },
+        {
+          id: 'ind-2',
+          type: 'indoor',
+          category: 'Chairs & Loungers',
+          title: 'Ergonomic Curved-Back Japandi Chair',
+          badge: 'INDOOR • ARTISAN CHAIR',
+          material: 'Solid Ash & Natural Oak',
+          finish: 'Deep penetrating natural hardwax oil',
+          image: '/assets/projects/project-01.jpg',
+          description: 'Steam-bent solid backrest contouring the spine, tapered legs with seamless joints, ideal for luxury boutique hospitality.',
+          specs: {
+            woodType: 'Solid Ash / White Oak',
+            jointType: 'Hardwood dowels with D4 structural adhesive',
+            moisture: 'Controlled 8% - 10%',
+            durability: 'Static load rating > 180kg'
+          }
+        },
+        {
+          id: 'ind-3',
+          type: 'indoor',
+          category: 'Cabinets & Credenzas',
+          title: 'Slatted Wood Sliding Credenza',
+          badge: 'INDOOR • BESPOKE STORAGE',
+          material: 'Solid Oak & Structural Frame',
+          finish: 'Low-sheen moisture-resistant NC lacquer',
+          image: '/assets/projects/project-03.webp',
+          description: 'Precision CNC-milled slatted sliding doors with concealed wooden tracks, offering ample storage for refined living spaces.',
+          specs: {
+            woodType: 'Select matching-grain Solid Oak',
+            jointType: 'Handcrafted dovetail drawer construction',
+            moisture: 'Pre-conditioned against seasonal warping',
+            durability: 'Concealed soft-close undermount runners'
+          }
+        },
+        {
+          id: 'ind-4',
+          type: 'indoor',
+          category: 'Chairs & Loungers',
+          title: 'Lounge Armchair & Solid Timber Coffee Table',
+          badge: 'INDOOR • RELAX LIVING',
+          material: 'Solid Hardwood & Textured Linen Weave',
+          finish: 'Three-coat durable scratch-resistant matte coat',
+          image: '/assets/projects/project-04.jpg',
+          description: 'Comfortably reclined stance paired with minimalist solid timber table, tailored for boutique hotels and executive lounges.',
+          specs: {
+            woodType: 'Kiln-dried hardwood core',
+            jointType: 'Reinforced corner-blocked double mortise',
+            moisture: 'Stabilized at 10%',
+            durability: 'High-resilience D40 cold-cure foam'
+          }
+        },
+        {
+          id: 'ind-5',
+          type: 'indoor',
+          category: 'Coffee Tables & Shelves',
+          title: 'Architectural Modular Wall Shelving',
+          badge: 'INDOOR • MODULAR ARCH',
+          material: 'Full Solid FAS White Oak',
+          finish: 'Eco-friendly breathable natural hardwax',
+          image: '/assets/projects/project-05.webp',
+          description: 'Custom modular shelving unit engineered to architectural shop drawings with concealed interlocking hardware.',
+          specs: {
+            woodType: '100% Solid Natural White Oak',
+            jointType: 'Concealed cam-lock and internal wood biscuits',
+            moisture: 'Chamber kiln-dried 9% ± 1%',
+            durability: 'Rated for > 45kg load per shelf span'
+          }
+        },
+        {
+          id: 'ind-6',
+          type: 'indoor',
+          category: 'Cabinets & Credenzas',
+          title: '4-Compartment Dining Buffet Sideboard',
+          badge: 'INDOOR • DINING SIDEBOARD',
+          material: 'Solid Oak with Walnut Accent Inlays',
+          finish: 'Ultra-matte tactile PU protective seal',
+          image: '/assets/services/service-04.webp',
+          description: 'Harmonious balance of deep drawers and shelved cupboards with integrated routed J-pull handles.',
+          specs: {
+            woodType: 'Export-grade seasoned solid oak',
+            jointType: 'Precision finger and dovetail joints',
+            moisture: '8% - 10% indoor standard',
+            durability: 'Heavy-duty soft-close hinges'
+          }
+        },
+        {
+          id: 'out-1',
+          type: 'outdoor',
+          category: 'Patio Dining Sets',
+          title: 'All-Weather Solid Teak Patio Dining Set',
+          badge: 'OUTDOOR • TEAK PATIO SET',
+          material: 'Selected Grade-A Plantation Teak',
+          finish: 'Penetrating Outdoor Teak Oil with UV inhibitors',
+          image: '/assets/services/service-01.jpg',
+          description: 'Engineered specifically for exterior environments, naturally repelling water, rot, and insects through dense natural oils.',
+          specs: {
+            woodType: 'Mature heartwood Teak',
+            jointType: 'Exterior mortise & tenon with teak pegging',
+            moisture: 'Outdoor equilibrium moisture 12% - 14%',
+            durability: 'Marine-grade 304 stainless steel hardware'
+          }
+        },
+        {
+          id: 'out-2',
+          type: 'outdoor',
+          category: 'Poolside Loungers',
+          title: 'Slatted Teak Poolside Sun Lounger',
+          badge: 'OUTDOOR • POOL SUNBED',
+          material: 'Natural Solid Teak & Treated Acacia Support',
+          finish: 'Dual-coat exterior weather-defense oil',
+          image: '/assets/services/service-02.jpg',
+          description: '4-position adjustable reclining backrest with self-draining slatted surface and smooth-rolling teak wheels for easy placement.',
+          specs: {
+            woodType: 'Water-impervious solid teak',
+            jointType: 'Heavy-duty impact-absorbing joints',
+            moisture: 'Tropical humidity balanced',
+            durability: 'UV-shielded, chlorine and salt-resistant'
+          }
+        },
+        {
+          id: 'out-3',
+          type: 'outdoor',
+          category: 'Outdoor Sofas',
+          title: 'Deep Seating Garden Sectional with QuickDry Foam',
+          badge: 'OUTDOOR • RESORT LOUNGE',
+          material: 'Solid Teak Frame & Solution-Dyed Olefin Fabric',
+          finish: 'Anti-fungal deep penetrating seal',
+          image: '/assets/services/service-03.jpg',
+          description: 'Substantial teak timber frames paired with fast-draining QuickDry foam cushions, perfect for oceanfront villas and luxury retreats.',
+          specs: {
+            woodType: 'Marine climate resistant Teak',
+            jointType: 'Concealed stainless steel tie-rod joints',
+            moisture: 'Dimensional stability against swelling',
+            durability: 'Sun-fast, water-repellent performance fabric'
+          }
+        },
+        {
+          id: 'out-4',
+          type: 'outdoor',
+          category: 'Patio Dining Sets',
+          title: 'Cross-Slat Outdoor Armchair',
+          badge: 'OUTDOOR • PATIO ARMCHAIR',
+          material: 'First-grade Kiln-Dried Acacia',
+          finish: 'Two-sided exterior teak-tinted protective oil',
+          image: '/assets/projects/project-04.jpg',
+          description: 'Produced to rigorous North American export standards, featuring breathable cross-slats and smoothly rounded armrests.',
+          specs: {
+            woodType: 'FSC-certified sustainable Acacia',
+            jointType: 'Tenon joinery bonded with D4 waterproof glue',
+            moisture: '12% outdoor grade',
+            durability: 'Tested for static loads exceeding 160kg'
+          }
+        },
+        {
+          id: 'out-5',
+          type: 'outdoor',
+          category: 'Bar Sets & Benches',
+          title: 'Exterior Bar Counter & 4 High Stools',
+          badge: 'OUTDOOR • BAR & BISTRO',
+          material: 'Solid Teak Slats & Stainless Steel 304 Subframe',
+          finish: 'UV-resistant outdoor matte oil coat',
+          image: '/assets/hero-factory-kitchen-backup.webp',
+          description: 'Elevated bar dining set designed for alfresco BBQ areas, poolside hospitality bars, or rooftop terrace dining.',
+          specs: {
+            woodType: 'Selected defect-free Teak',
+            jointType: '5mm drainage expansion gaps between slats',
+            moisture: 'Checked against direct sunlight cracking',
+            durability: 'Heavy-duty non-marking rubber levelers'
+          }
+        },
+        {
+          id: 'out-6',
+          type: 'outdoor',
+          category: 'Bar Sets & Benches',
+          title: 'Traditional Pegged Teak Garden Bench',
+          badge: 'OUTDOOR • GARDEN BENCH',
+          material: 'Solid Natural Teak Planks',
+          finish: 'Specialized exterior timber protective oil',
+          image: '/assets/projects/project-01.jpg',
+          description: '1.6m wide garden bench comfortably seating 3-4 guests, crafted with authentic joinery that patinas gracefully with age.',
+          specs: {
+            woodType: 'Naturally aged Teak (25+ year lifespan)',
+            jointType: 'Concealed joinery with zero visible screws',
+            moisture: '12% - 14% exterior seasoning',
+            durability: 'Static load capacity > 350kg'
+          }
+        }
+      ]
+    },
+    projects: {
+      badge: 'Showcase & Collections',
+      heading: 'Selected Works',
+      sub: 'Each drawer unveils a signature piece demonstrating our precision machining, tactile surface finish, and enduring durability.',
+      hint: 'Drag to rotate 360 - Hover over drawers to explore pieces',
+      drawer: 'Drawer',
+      click_enlarge: 'Click to enlarge',
+      material_label: 'Material:',
+      close: 'Close',
+      items: [
+        {
+          id: 'drawer-0',
+          drawerNumber: '01',
+          title: 'Minimalist 7-Drawer Dresser',
+          category: 'Storage & Dressers',
+          material: 'Solid Wood with Matte Cream Finish & Vintage Brass Pulls',
+          image: '/assets/projects/serene-neutral-dresser.webp',
+          description: 'Tiered 7-drawer configuration featuring tapered legs and antique drop bail pull handles in a warm minimal aesthetic.',
+        },
+        {
+          id: 'drawer-1',
+          drawerNumber: '02',
+          title: 'Sculpted Pedestal Round Dining Table',
+          category: 'Dining Furniture',
+          material: 'Solid Oak with Rich Warm Walnut Stain & Turned Urn Base',
+          image: '/assets/projects/warm-dining-room-table.webp',
+          description: 'Substantial round solid timber tabletop supported by a hand-turned urn pedestal base, paired with curved back dining chairs.',
+        },
+        {
+          id: 'drawer-2',
+          drawerNumber: '03',
+          title: 'Serpentine 3-Drawer Navy Commode',
+          category: 'Accent & Bedroom Furniture',
+          material: 'Solid Wood in Deep Navy Lacquer & Polished Brass Ring Pulls',
+          image: '/assets/projects/sunlit-navy-dresser.webp',
+          description: 'Graceful serpentine wave drawer fronts complemented by arched base aprons and statement brass circular drop rings.',
+        },
+        {
+          id: 'drawer-3',
+          drawerNumber: '04',
+          title: 'Diamond Lattice Glass Display Cabinet',
+          category: 'Vitrine & Display Cabinets',
+          material: 'Hardwood in Muted Gray Wash with Diamond Glass Mullions',
+          image: '/assets/projects/gray-lattice-cabinet.webp',
+          description: 'Architectural glass display vitrine with custom geometric diamond wood mullions, crown molding, and lower paneled cabinetry.',
+        },
+        {
+          id: 'drawer-4',
+          drawerNumber: '05',
+          title: 'Interlocking Ring Fretwork Console',
+          category: 'Credenza & Living Room',
+          material: 'Solid Wood with Distressed Chalk Finish & Geometric Fretwork',
+          image: '/assets/projects/antique-credenza-console.webp',
+          description: 'Hand-carved interlocking circle motif overlays on 6 generous drawers, finished in a textured distressed vintage patina.',
+        },
+        {
+          id: 'drawer-5',
+          drawerNumber: '06',
+          title: 'Gothic Arched Architectural Garden Bench',
+          category: 'Outdoor & Patio Collections',
+          material: 'Weather-Resistant Hardwood with Multi-Coat Exterior White Enamel',
+          image: '/assets/projects/white-terrace-bench.webp',
+          description: 'Airy pointed-arch backrest design crafted with traditional exterior mortise joinery for sunlit terraces and landscaped courtyards.',
+        },
+        {
+          id: 'drawer-6',
+          drawerNumber: '07',
+          title: 'Symmetrical 4-Drawer Open Console',
+          category: 'Console & Living Storage',
+          material: 'Hardwood with Refined Cream Lacquer & Tiered Display Shelves',
+          image: '/assets/projects/symmetrical-cream-console.webp',
+          description: 'Elongated architectural silhouette featuring 4 upper drawers and 2 lower display decks, ideal as a sofa table or grand entryway console.',
+        },
+        {
+          id: 'drawer-7',
+          drawerNumber: '08',
+          title: 'Cabriole Leg 2-Drawer Accent Commode',
+          category: 'Accent & Bedroom Furniture',
+          material: 'Solid Hardwood in Muted Cream Wash & Antique Metal Knobs',
+          image: '/assets/projects/cabriole-accent-commode.webp',
+          description: 'Refined French provincial cabriole legs paired with 2 deep storage drawers, creating a serene bedside or living room focal point.',
+        },
+      ],
+    },
+    clients: {
+      heading: 'Clients & Partners',
+      sub: 'Cultivating enduring partnerships grounded in uncompromising quality and trust.',
+    },
+    services: {
+      heading: 'OEM Services',
+      sub: 'Standardized end-to-end OEM wooden furniture production workflow.',
+      tabs: {
+        all: 'All Steps',
+        oem: 'OEM Process',
+        sourcing: 'Ninh S&T',
+        equipment: 'Machinery & Software',
+      },
+      items: [
+        {
+          id: 'inquiry-quotation',
+          category: 'oem' as const,
+          categoryLabel: 'Step 01',
+          number: '01',
+          title: 'Inquiry & Quotation',
+          description: 'Design plan, material options, proposal, and quotation.',
+          image: '/assets/services/oem-01-inquiry.jpg',
+        },
+        {
+          id: 'po-pi-confirmed',
+          category: 'oem' as const,
+          categoryLabel: 'Step 02',
+          number: '02',
+          title: 'PO or PI confirmed',
+          description: 'Confirm the price, receive the PO, and send back the PI.',
+          image: '/assets/services/oem-02-popi.jpg',
+        },
+        {
+          id: 'payment-sampling',
+          category: 'oem' as const,
+          categoryLabel: 'Step 03',
+          number: '03',
+          title: 'Payment & Sampling',
+          description: 'Receive the deposit and start sample production.',
+          image: '/assets/services/oem-03-sampling.jpg',
+        },
+        {
+          id: 'mass-production',
+          category: 'oem' as const,
+          categoryLabel: 'Step 04',
+          number: '04',
+          title: 'Mass Production',
+          description: 'After sample approval, begin mass production.',
+          image: '/assets/services/oem-04-mass-production.jpg',
+        },
+        {
+          id: 'products-delivery',
+          category: 'oem' as const,
+          categoryLabel: 'Step 05',
+          number: '05',
+          title: 'Products delivery',
+          description: 'Arrange shipment via sea freight (FCL/LCL) or air freight, depending on the order.',
+          image: '/assets/services/oem-05-delivery.webp',
+        },
+      ],
+    },
+    process: {
+      heading: 'OEM Production Process',
+      sub: 'Every stage is rigorously executed with uncompromising precision, strict tolerances, and technical excellence.',
+      steps: [
+        {
+          num: '01',
+          title: 'Blueprint Review & Engineering Consultation',
+          desc: 'Thorough evaluation of architectural drawings, lumber selection, tolerances, and cost-efficient OEM production planning.',
+        },
+        {
+          num: '02',
+          title: 'Timber Selection & Kiln-Drying Control',
+          desc: 'Careful sourcing of premium hardwoods kiln-dried to 8-12% moisture content with uniform grain sorting.',
+        },
+        {
+          num: '03',
+          title: 'Precision Milling & Joinery Shaping',
+          desc: 'CNC cutting, mortise-and-tenon profiling, and edge shaping calibrated to strict mechanical tolerances.',
+        },
+        {
+          num: '04',
+          title: 'Structural Assembly & Fine Sanding',
+          desc: 'Joint bonding using industrial-grade adhesives, followed by multi-stage progressive hand sanding.',
+        },
+        {
+          num: '05',
+          title: 'Protective Finishing & Surface Sealing',
+          desc: 'Application of non-toxic matte clearcoats or plant-based hardwax oils that accentuate natural timber grain.',
+        },
+        {
+          num: '06',
+          title: 'Strict Quality Inspection & Export Packaging',
+          desc: '100% inspection of tolerances and joinery, pre-assembly testing, and robust multi-layer export crating.',
+        },
+      ],
+    },
+    craftsmanship: {
+      badge: 'MASTER WOODCRAFT',
+      quote_lead: 'We believe enduring furniture value comes not only from advanced machinery, but from a profound understanding of natural wood and the attentive hands of master artisans.',
+      p1: 'Every timber plank carries its own character, growth rings, and story. Craftsmen at Hoang Son honor the grain, refining every plane stroke and tuning every joint with deep concentration.',
+      p2: 'Patience and dedication in the smallest details represent the timeless commitment Hoang Son brings to our global partners.',
+      stats_exp: 'Years of fine woodworking heritage',
+      stats_export: 'Strict international export manufacturing standards',
+      stats_accuracy: 'Traditional joinery structural precision',
+    },
+    contact: {
+      heading: 'Contact Us',
+      sub: 'Connect with Hoang Son to discuss custom OEM solid timber furniture manufacturing and bespoke hospitality solutions.',
+      company_name: 'HOANG SON MANUFACTURING & TRADING CO., LTD.',
+      factory_address_label: 'Headquarters & Manufacturing Atelier:',
+      factory_address_val: '80 Nguyen Thi Minh Khai St., Di An Ward, Di An City, Binh Duong Province, Vietnam',
+      phone_label: 'Telephone:',
+      phone_val: '+84 274 3731 636',
+      website_label: 'Official Website:',
+      website_val: 'hoangsonfurniture.com',
+      email_label: 'Contact Email:',
+      email_val: 'contact@hoangsonfurniture.com',
+      maps_code_label: 'Maps Plus Code:',
+      maps_code_val: 'WQ82+5J Di An, Binh Duong',
+      hours_label: 'Business Hours:',
+      hours_val: 'Monday — Saturday: 08:00 – 17:30 (GMT+7)',
+      oem_inquiry_badge: 'CONTRACT OEM MANUFACTURING',
+      oem_inquiry_text: 'We welcome contract OEM inquiries for natural solid timber furniture, bespoke hospitality projects, and international export production.',
+      form_title: 'Request a Proposal',
+      form_subtitle: 'Please provide project specifications or CAD files. We will respond within 24 hours.',
+      name_label: 'Full Name *',
+      name_placeholder: 'John Doe',
+      email_field_label: 'Business Email *',
+      email_placeholder: 'partner@company.com',
+      phone_field_label: 'Phone Number',
+      phone_placeholder: '+1 (555) 000-0000',
+      company_label: 'Company / Brand Name',
+      company_placeholder: 'Design Studio / Enterprise',
+      service_label: 'Area of Interest',
+      service_placeholder: 'Select manufacturing category...',
+      service_opt_oem: 'Custom OEM Solid Wood Production',
+      service_opt_sourcing: 'Material Sourcing & Quality Control',
+      service_opt_glass: 'Bespoke Joinery & Milling',
+      service_opt_ninhnet: 'Project & Hospitality Furnishings',
+      service_opt_other: 'Other Inquiry',
+      message_label: 'Project Details & Specifications *',
+      message_placeholder: 'Describe your requirements: quantities, timber species, target timeline...',
+      submit_btn: 'Prepare Email to Hoang Son Atelier',
+      submitting: 'Sending...',
+      success_title: 'Thank you for your message!',
+      success_desc: 'The Hoang Son team has received your inquiry and will contact you promptly.',
+      send_another: 'Send Another Inquiry',
+    },
+    footer: {
+      tagline: 'Crafting value from wood. Natural solid timber OEM furniture manufacturing engineered to export standards.',
+      nav_title: 'Navigation',
+      services_title: 'Capabilities & Divisions',
+      contact_title: 'Contact',
+      copyright: '© Hoang Son Wood Manufacturing. All rights reserved.',
+      back_to_top: 'Back to Top',
+    },
+  },
+};
