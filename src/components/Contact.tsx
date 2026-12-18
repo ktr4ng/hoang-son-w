@@ -46,7 +46,7 @@ export const Contact: React.FC = () => {
 
     const subject = lang === 'vi' ? 'Yêu cầu tư vấn sản xuất' : 'Manufacturing inquiry';
     const body = `${formData.fullName.trim()}\n${formData.contactInfo.trim()}\n\n${formData.message.trim()}`;
-    window.location.href = `mailto:contact@hoangsonfurniture.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:info@hoangsonfurniture.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setIsSubmitted(true);
   };
 
@@ -87,8 +87,8 @@ export const Contact: React.FC = () => {
                   </p>
                   <p className="text-chocolate font-normal mt-0.5 leading-snug">
                     {lang === 'vi'
-                      ? '80 đường Đ. Nguyễn Thị Minh Khai, P. Dĩ An, TP. Dĩ An, Bình Dương, Việt Nam'
-                      : '80 Nguyen Thi Minh Khai St., Di An Ward, Di An City, Binh Duong, Vietnam'}
+                      ? '80 Đ. Nguyễn Thị Minh Khai, P. Dĩ An, Hồ Chí Minh, Việt Nam'
+                      : '80 Nguyen Thi Minh Khai St., Di An Ward, Ho Chi Minh City, Vietnam'}
                   </p>
                 </div>
               </div>
@@ -117,8 +117,8 @@ export const Contact: React.FC = () => {
                   <p className="text-xs uppercase tracking-wider text-chocolate/50 font-medium">
                     Email
                   </p>
-                  <a href="mailto:contact@hoangsonfurniture.com" className="text-chocolate font-medium mt-0.5 block hover:underline">
-                    contact@hoangsonfurniture.com
+                  <a href="mailto:info@hoangsonfurniture.com" className="text-chocolate font-medium mt-0.5 block hover:underline">
+                    info@hoangsonfurniture.com
                   </a>
                 </div>
               </div>
