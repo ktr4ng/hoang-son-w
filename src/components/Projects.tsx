@@ -24,9 +24,20 @@ export const Projects: React.FC = () => {
   const t = translations[lang].projects;
   const products: DrawerProduct[] = t.items;
   // Điện thoại / máy tính bảng không có chuột: dùng chạm thay cho hover
+  const [isNarrow, setIsNarrow] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches
+  );
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 639px)');
+    const onChange = () => setIsNarrow(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
   const [isTouch] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches
   );
+  // Giao diện gọn (gợi ý chạm, thẻ thông tin dưới khung) cho màn hình cảm ứng hoặc hẹp
+  const compact = isTouch || isNarrow;
 
   const playPopSound = () => {
     try {
@@ -48,8 +59,8 @@ export const Projects: React.FC = () => {
     const container = mountRef.current;
     if (!container) return;
 
-    let width = container.clientWidth;
-    let height = container.clientHeight;
+    let width = container.clientWidth || 1;
+    let height = container.clientHeight || 1;
 
     // 1. Three.js Scene trong suốt
     const scene = new THREE.Scene();
@@ -74,9 +85,14 @@ export const Projects: React.FC = () => {
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
     controls.target.set(0, -0.06, 0);
+    // Hướng nhìn mặc định, dùng lại khi hướng hiện tại bị hỏng (khung có lúc rộng 0px khi đổi cỡ màn hình)
+    const defaultDirection = camera.position.clone().sub(controls.target).normalize();
     const fitCamera = () => {
-      const distance = Math.max(6.4, 2.05 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect));
-      const direction = camera.position.clone().sub(controls.target).normalize();
+      const aspect = camera.aspect > 0 && Number.isFinite(camera.aspect) ? camera.aspect : 1;
+      const distance = Math.min(30, Math.max(6.4, 2.05 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * aspect)));
+      let direction = camera.position.clone().sub(controls.target);
+      const len = direction.length();
+      direction = Number.isFinite(len) && len > 0 ? direction.divideScalar(len) : defaultDirection.clone();
       camera.position.copy(controls.target).addScaledVector(direction, distance);
       controls.minDistance = distance * 0.9;
       controls.maxDistance = distance * 1.5;
@@ -397,6 +413,8 @@ export const Projects: React.FC = () => {
 
     const handleResize = () => {
       if (!container) return;
+      // Bỏ qua lúc khung bị ẩn hoặc rộng 0px, tránh làm hỏng vị trí camera
+      if (container.clientWidth === 0 || container.clientHeight === 0) return;
       width = container.clientWidth;
       height = container.clientHeight;
       camera.aspect = width / height;
@@ -405,6 +423,9 @@ export const Projects: React.FC = () => {
       fitCamera();
     };
     window.addEventListener('resize', handleResize);
+    // Khung 3D cũng đổi cỡ khi bố cục thay đổi mà cửa sổ không đổi
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(container);
 
     // 8. Vòng lặp Render & Animation
     let animationId: number;
@@ -428,6 +449,7 @@ export const Projects: React.FC = () => {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', handleResize);
+      resizeObserver?.disconnect();
       domElement.removeEventListener('pointermove', handlePointerMove);
       domElement.removeEventListener('pointerdown', handlePointerDown);
       domElement.removeEventListener('pointerup', handlePointerUp);
@@ -494,10 +516,10 @@ export const Projects: React.FC = () => {
           {/* 
             HƯỚNG DẪN TƯƠNG TÁC THÂN THIỆN Ở GÓC DƯỚI (CHỈ CHỮ, KHÔNG EMOJI / ICON)
           */}
-          <div className={`absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-max max-w-[calc(100%-2rem)] transition-opacity duration-200 ${isTouch && hoveredProduct ? 'opacity-0' : 'opacity-100'}`}>
+          <div className={`absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-max max-w-[calc(100%-2rem)] transition-opacity duration-200 ${compact && hoveredProduct ? 'opacity-0' : 'opacity-100'}`}>
             <div className="bg-white/95 backdrop-blur-md px-4 sm:px-5 py-2 rounded-full border border-[#E0D5C3] shadow-lg text-[11px] sm:text-xs text-chocolate/85 tracking-wide text-center font-medium">
               <span>
-                {isTouch ? t.hint_touch : t.hint}
+                {compact ? t.hint_touch : t.hint}
               </span>
             </div>
           </div>
@@ -508,9 +530,9 @@ export const Projects: React.FC = () => {
           {hoveredProduct && tooltipPos && (
             <div
               className={`absolute pointer-events-auto z-30 transition-all duration-200 animate-fade-in ${
-                isTouch ? 'left-3 right-3 bottom-3' : ''
+                compact ? 'left-3 right-3 bottom-3' : ''
               }`}
-              style={isTouch ? undefined : {
+              style={compact ? undefined : {
                 left: `${Math.min(Math.max(tooltipPos.x, 160), mountRef.current ? mountRef.current.clientWidth - 160 : 300)}px`,
                 top: `${Math.max(tooltipPos.y - 150, 24)}px`,
                 transform: 'translateX(-50%)',
