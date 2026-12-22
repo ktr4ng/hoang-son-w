@@ -257,7 +257,7 @@ export const Contact: React.FC = () => {
               {[
                 { id: 'vanguard', name: 'Vanguard Furniture Company', logo: '/assets/customers/vanguard-furniture.png?v=2' },
                 { id: 'serena-lily', name: 'Serena & Lily', logo: '/assets/customers/serena-lily.png?v=2' },
-                { id: 'woodbridge', name: 'Woodbridge Furniture', logo: '/assets/customers/woodbridge.png?v=2' },
+                { id: 'woodbridge', name: 'Woodbridge Furniture', logo: '/assets/customers/woodbridge.png?v=3' },
                 { id: 'curve-hospitality', name: 'Curve Hospitality', logo: '/assets/customers/curve-hospitality.png?v=2' },
                 { id: 'the-artisans-workshop', name: 'The Artisans Workshop', logo: '/assets/customers/the-artisans-workshop.png?v=2' },
                 { id: 'hulhule', name: 'Hulhule Island Hotel', logo: '/assets/customers/hulhule-island-hotel.png?v=2' },
@@ -265,7 +265,7 @@ export const Contact: React.FC = () => {
                 { id: 'gihc', name: 'Gary Inman Interior Design (GIHC)', logo: '/assets/customers/gary-inman.png?v=2' },
                 { id: 'vanguard-2', name: 'Vanguard Furniture Company', logo: '/assets/customers/vanguard-furniture.png?v=2' },
                 { id: 'serena-lily-2', name: 'Serena & Lily', logo: '/assets/customers/serena-lily.png?v=2' },
-                { id: 'woodbridge-2', name: 'Woodbridge Furniture', logo: '/assets/customers/woodbridge.png?v=2' },
+                { id: 'woodbridge-2', name: 'Woodbridge Furniture', logo: '/assets/customers/woodbridge.png?v=3' },
                 { id: 'curve-hospitality-2', name: 'Curve Hospitality', logo: '/assets/customers/curve-hospitality.png?v=2' },
                 { id: 'the-artisans-workshop-2', name: 'The Artisans Workshop', logo: '/assets/customers/the-artisans-workshop.png?v=2' },
                 { id: 'hulhule-2', name: 'Hulhule Island Hotel', logo: '/assets/customers/hulhule-island-hotel.png?v=2' },

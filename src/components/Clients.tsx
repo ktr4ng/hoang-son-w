@@ -27,7 +27,7 @@ export const Clients: React.FC = () => {
     {
       id: 'woodbridge',
       name: 'Woodbridge Furniture',
-      logo: '/assets/customers/woodbridge.png?v=2',
+      logo: '/assets/customers/woodbridge.png?v=3',
     },
     {
       id: 'curve-hospitality',
