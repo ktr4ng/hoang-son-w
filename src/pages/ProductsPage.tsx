@@ -3,32 +3,24 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, X, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations, ProductItemData } from '../context/translations';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 export const ProductsPage: React.FC = () => {
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const t = translations[lang].products;
 
-  const [activeMode, setActiveMode] = useState<'indoor' | 'outdoor'>('indoor');
   const [activeModalProduct, setActiveModalProduct] = useState<ProductItemData | null>(null);
-  const [animating, setAnimating] = useState(false);
+  useEscapeKey(!!activeModalProduct, () => setActiveModalProduct(null));
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleModeSwitch = (mode: 'indoor' | 'outdoor') => {
-    if (mode === activeMode || animating) return;
-    setAnimating(true);
-    setTimeout(() => {
-      setActiveMode(mode);
-      setAnimating(false);
-    }, 250);
-  };
 
   const allItems: ProductItemData[] = t.items;
-  const filteredItems = allItems.filter((item) => item.type === activeMode);
+  const filteredItems = allItems.filter((item) => item.type === 'indoor');
 
   const handleInquire = () => {
     setActiveModalProduct(null);
@@ -47,52 +39,15 @@ export const ProductsPage: React.FC = () => {
         <div className="max-w-screen-xl mx-auto px-6 sm:px-10 lg:px-16 h-12 flex items-center justify-between gap-4">
           {/* Left: product count */}
           <div className="min-w-0 text-xs text-chocolate/60 font-light tracking-wide whitespace-nowrap truncate">
-            <span className="hidden sm:inline font-medium text-chocolate">
-              {activeMode === 'indoor' ? t.mode_indoor : t.mode_outdoor}
-            </span>
-            <span className="sm:ml-2 text-chocolate/40">{filteredItems.length} {lang === 'vi' ? 'sản phẩm' : 'pieces'}</span>
-          </div>
-
-          {/* Center: Indoor / Outdoor toggle */}
-          <div className="flex items-center gap-4 sm:gap-6 text-xs font-normal shrink-0">
-            <button
-              type="button"
-              onClick={() => handleModeSwitch('indoor')}
-              className={`relative py-1.5 tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                activeMode === 'indoor'
-                  ? 'text-chocolate font-medium'
-                  : 'text-chocolate/45 hover:text-chocolate/70'
-              }`}
-            >
-              {lang === 'vi' ? 'Nội thất' : 'Indoor'}
-              {activeMode === 'indoor' && (
-                <span className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-chocolate rounded-full" />
-              )}
-            </button>
-
-            <span className="text-chocolate/20">|</span>
-
-            <button
-              type="button"
-              onClick={() => handleModeSwitch('outdoor')}
-              className={`relative py-1.5 tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                activeMode === 'outdoor'
-                  ? 'text-chocolate font-medium'
-                  : 'text-chocolate/45 hover:text-chocolate/70'
-              }`}
-            >
-              {lang === 'vi' ? 'Ngoại thất' : 'Outdoor'}
-              {activeMode === 'outdoor' && (
-                <span className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-chocolate rounded-full" />
-              )}
-            </button>
+            <span className="font-medium text-chocolate">{t.mode_indoor}</span>
+            <span className="ml-2 text-chocolate/40">{filteredItems.length} {lang === 'vi' ? 'sản phẩm' : 'pieces'}</span>
           </div>
 
           {/* Right: Inquiry CTA */}
           <button
             type="button"
             onClick={handleInquire}
-            className="hidden sm:block text-xs text-chocolate/60 hover:text-chocolate transition-colors tracking-wide cursor-pointer whitespace-nowrap"
+            className="shrink-0 text-xs text-chocolate/60 hover:text-chocolate transition-colors tracking-wide cursor-pointer whitespace-nowrap"
           >
             {lang === 'vi' ? 'Yêu cầu báo giá' : 'Request Inquiry'} ↗
           </button>
@@ -103,7 +58,7 @@ export const ProductsPage: React.FC = () => {
       <div>
         <div
           ref={gridRef}
-          className={`columns-2 md:columns-3 lg:columns-4 gap-0 transition-opacity duration-250 ${animating ? 'opacity-0' : 'opacity-100'}`}
+          className="columns-2 md:columns-3 lg:columns-4 gap-0"
         >
           {filteredItems.map((item, i) => (
             <div

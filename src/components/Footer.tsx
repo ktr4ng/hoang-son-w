@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
                   HOÀNG SƠN
                 </span>
                 <p className="text-xs uppercase tracking-widest text-beige mt-1">
-                  Woodworking &amp; Furniture Manufacturing
+                  {lang === 'vi' ? 'Xưởng mộc & Sản xuất nội thất' : 'Woodworking & Furniture Manufacturing'}
                 </p>
               </div>
             </Link>
@@ -108,8 +108,8 @@ export const Footer: React.FC = () => {
               </p>
               <p>
                 <strong className="text-ivory font-medium">Email:</strong>{' '}
-                <a href="mailto:contact@hoangsonfurniture.com" className="hover:text-white hover:underline transition-colors">
-                  contact@hoangsonfurniture.com
+                <a href="mailto:info@hoangsonfurniture.com" className="hover:text-white hover:underline transition-colors">
+                  info@hoangsonfurniture.com
                 </a>
               </p>
             </div>
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar & Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/50 gap-4">
-          <p>© {new Date().getFullYear()} HOÀNG SƠN Wood Manufacturing. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} HOÀNG SƠN {lang === 'vi' ? 'Furniture. Bảo lưu mọi quyền.' : 'Wood Manufacturing. All rights reserved.'}</p>
 
           <button
             onClick={scrollToTop}
