@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 export const BrandStory: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
+  useEscapeKey(modalOpen, () => setModalOpen(false));
   const { lang } = useLanguage();
   const t = translations[lang].brandStory;
 

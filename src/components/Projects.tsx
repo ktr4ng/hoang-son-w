@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { X, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../context/translations';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 interface DrawerProduct {
   id: string;
@@ -20,6 +21,7 @@ export const Projects: React.FC = () => {
   const [hoveredProduct, setHoveredProduct] = useState<DrawerProduct | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<DrawerProduct | null>(null);
+  useEscapeKey(!!selectedProduct, () => setSelectedProduct(null));
   const { lang } = useLanguage();
   const t = translations[lang].projects;
   const products: DrawerProduct[] = t.items;

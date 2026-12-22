@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, X, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations, ProductItemData } from '../context/translations';
+import { useEscapeKey } from '../hooks/useEscapeKey';
 
 export const ProductsPage: React.FC = () => {
   const { lang } = useLanguage();
@@ -10,6 +11,7 @@ export const ProductsPage: React.FC = () => {
   const t = translations[lang].products;
 
   const [activeModalProduct, setActiveModalProduct] = useState<ProductItemData | null>(null);
+  useEscapeKey(!!activeModalProduct, () => setActiveModalProduct(null));
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
